@@ -1,0 +1,7 @@
+# 2026-12
+
+- [ ] 2026-12-001 Send images in chat through the storage service (2026-12-001-chat-images.md)
+- [ ] 2026-12-002 AI retention for chat (2026-12-002-ai-retention.md)
+- [ ] 2026-12-003 Simple user management module (2026-12-003-user-management.md)
+- [ ] 2026-12-004 Real assigned tab and typing indicator (2026-12-004-assigned-tab-and-typing.md)
+- [ ] 2026-12-005 Use the published @novacore-ecosystem packages instead of file: references (2026-12-005-packages-from-registry.md)
