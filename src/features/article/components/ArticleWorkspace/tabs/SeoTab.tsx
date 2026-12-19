@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, CircleAlert, Sparkles } from "lucide-react";
-import { FormField, FormSection, Input, Textarea } from "@novacore/frontend-next-shadcn";
+import { FormField, FormSection, Input, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { SeoResultPreview } from "@/features/article/components/ArticleWorkspace/SeoResultPreview";

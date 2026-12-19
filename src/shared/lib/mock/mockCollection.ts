@@ -4,7 +4,7 @@ import {
   PAGINATION_DEFAULTS,
   type CriteriaRequest,
   type PaginatedResult,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
 

@@ -1,5 +1,5 @@
-import { Badge } from "@novacore/frontend-next-shadcn";
-import type { NotificationRenderRegistry } from "@novacore/frontend-next-shadcn";
+import { Badge } from "@novacore-ecosystem/frontend-next-shadcn";
+import type { NotificationRenderRegistry } from "@novacore-ecosystem/frontend-next-shadcn";
 import type { WcmNotificationItem } from "@/features/notifications/lib/toNotificationItem";
 
 /**

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { EntitlementStatus } from "@novacore/frontend-next-shadcn";
+import type { EntitlementStatus } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { getTenantEntitledPermissionIds } from "@/services/tenant/entitlement.mock";
 

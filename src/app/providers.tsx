@@ -9,9 +9,8 @@ import {
   PermissionProvider,
   TenantEntitlementProvider,
   UserProfileProvider,
-  type InitialAuthState,
-} from "@novacore/frontend-next-shadcn";
-import type { Locale } from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-next-shadcn";
+import type { Locale } from "@novacore-ecosystem/frontend-foundation";
 
 import { createQueryClient } from "@/shared/lib/query/client";
 import { AppTranslationProvider } from "@/shared/i18n";
@@ -21,12 +20,10 @@ import { useLocaleStore } from "@/shared/stores/locale.store";
 import { NO_PERMISSIONS, useSessionStore } from "@/shared/stores/session.store";
 import { accessControlServices, useTenantEntitlementQuery } from "@/features/access-control";
 import { userProfileService } from "@/features/user-profile";
-import { useEnsureBootstrap } from "@/shared/lib/bootstrap/use-ensure-bootstrap";
 
-function AppProviders({ children, initialAuthState }: { children: ReactNode; initialAuthState: InitialAuthState }) {
+function AppProviders({ children }: { children: ReactNode }) {
   const ownedPermissions = useSessionStore((state) => state.user?.permissions ?? NO_PERMISSIONS);
   const entitlement = useTenantEntitlementQuery();
-  useEnsureBootstrap(initialAuthState);
 
   return (
     <PermissionProvider permissions={ownedPermissions}>
@@ -39,14 +36,7 @@ function AppProviders({ children, initialAuthState }: { children: ReactNode; ini
   );
 }
 
-export function Providers({
-  children,
-  initialAuthState,
-}: {
-  children: ReactNode;
-  /** Computed server-side from request cookies (`RootLayout`) — drives `useEnsureBootstrap`'s guest/cache-miss decision on every route, including `(public)` pages that never mount `RequireAuth`. */
-  initialAuthState: InitialAuthState;
-}) {
+export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
   const locale = useLocaleStore((state) => state.locale);
   const setLocale = useLocaleStore((state) => state.setLocale);
@@ -63,7 +53,7 @@ export function Providers({
               components (e.g. the Access Control module) read translations through this one,
               kept in lockstep with the same locale store so the LocaleSwitcher drives both. */}
           <I18nProvider locale={locale as Locale} onLocaleChange={setLocale} translations={APP_DICTIONARY}>
-            <AppProviders initialAuthState={initialAuthState}>{children}</AppProviders>
+            <AppProviders>{children}</AppProviders>
           </I18nProvider>
         </AdminProvider>
       </AppTranslationProvider>

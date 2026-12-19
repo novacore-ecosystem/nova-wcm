@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Star } from "lucide-react";
-import { cn } from "@novacore/frontend-next-shadcn";
+import { cn } from "@novacore-ecosystem/frontend-next-shadcn";
 
 /** A real interactive rating control — clickable stars with hover preview, not a bare number input. Keyboard-operable via native button focus + Enter/Space, arrow keys step the value. */
 export function StarRating({

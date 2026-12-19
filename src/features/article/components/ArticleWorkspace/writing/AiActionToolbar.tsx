@@ -1,7 +1,7 @@
 "use client";
 
 import { AlignLeft, Languages, ListTree, Maximize2, Minimize2, PenLine, Sparkles, SpellCheck2, Wand2 } from "lucide-react";
-import { Button } from "@novacore/frontend-next-shadcn";
+import { Button } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { AiContentActionType } from "@/features/article/ai/ai-content.types";
 

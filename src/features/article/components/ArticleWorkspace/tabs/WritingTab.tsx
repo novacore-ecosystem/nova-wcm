@@ -1,7 +1,7 @@
 "use client";
 
 import { RotateCcw } from "lucide-react";
-import { Button, FormField } from "@novacore/frontend-next-shadcn";
+import { Button, FormField } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { RichTextEditor } from "@/features/article/components/ArticleWorkspace/writing/RichTextEditor";

@@ -1,4 +1,4 @@
-import type { TenantOption } from "@novacore/frontend-next-shadcn";
+import type { TenantOption } from "@novacore-ecosystem/frontend-next-shadcn";
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
 
 /**

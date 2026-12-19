@@ -3,18 +3,16 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
 import { useSessionBootstrapQuery } from "@/features/auth/api/auth.queries";
 import { useSessionStore } from "@/shared/stores/session.store";
 import {
   ensureNotificationHubStarted,
-  onBootstrapVersionChanged,
   onReceiveNotification,
   stopNotificationHub,
 } from "@/shared/lib/realtime/notification-hub";
 import { notificationKeys } from "@/features/notifications/api/notification.queries";
-import { bootstrapCoordinator } from "@/shared/lib/bootstrap/bootstrap-client";
 
 export function useRequireAuth(initialAuthState: InitialAuthState) {
   const router = useRouter();
@@ -33,25 +31,14 @@ export function useRequireAuth(initialAuthState: InitialAuthState) {
    * environment). On push, invalidates the Notification Center list query (`NotificationBell`,
    * always mounted in `AdminShell`) rather than appending the push payload directly — `NotificationDto`
    * carries no `Id`, so only a real REST refetch gives the new item something `markAsRead` can use.
-   *
-   * Also subscribes to `BootstrapVersionChanged` — the same connection catches both a live
-   * tenant-wide push (Bootstrap changed while connected) and a connect-time mismatch (Bootstrap
-   * changed while this session was briefly offline but its access token stayed valid, so no
-   * refresh happened to surface the new version another way). Either way, the payload is the new
-   * version; `bootstrapCoordinator.refreshBootstrap` itself no-ops if already on that version.
    */
   useEffect(() => {
     if (status !== "authenticated") return;
     ensureNotificationHubStarted().catch(() => undefined);
     const unsubscribeNotifications = onReceiveNotification(() => {
       void queryClient.invalidateQueries({ queryKey: notificationKeys.list() });
-    });
-    const unsubscribeBootstrap = onBootstrapVersionChanged((version) => {
-      void bootstrapCoordinator.refreshBootstrap(version);
-    });
-    return () => {
+    });    return () => {
       unsubscribeNotifications();
-      unsubscribeBootstrap();
       stopNotificationHub().catch(() => undefined);
     };
   }, [status, queryClient]);

@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, Check, Sparkles, X } from "lucide-react";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { AiWritingAssistantState } from "@/features/article/ai/useAiWritingAssistant";
 import { renderMarkdownLite } from "@/features/article/lib/renderMarkdownLite";

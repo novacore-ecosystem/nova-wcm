@@ -7,7 +7,7 @@ import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Markdown } from "tiptap-markdown";
 import { Code2, Eye } from "lucide-react";
-import { cn, Tabs, TabsContent, TabsList, TabsTrigger, Textarea } from "@novacore/frontend-next-shadcn";
+import { cn, Tabs, TabsContent, TabsList, TabsTrigger, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { EditorToolbar } from "@/features/article/components/ArticleWorkspace/writing/EditorToolbar";
 

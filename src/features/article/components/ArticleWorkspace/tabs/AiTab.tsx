@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Lightbulb, MessagesSquare, Sparkles } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@novacore/frontend-next-shadcn";
+import { Card, CardContent, CardHeader, CardTitle } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { ContentEvaluationCard } from "@/features/article/components/ArticleWorkspace/ai/ContentEvaluationCard";

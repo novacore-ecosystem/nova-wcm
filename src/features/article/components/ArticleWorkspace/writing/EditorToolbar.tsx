@@ -2,7 +2,7 @@
 
 import type { Editor } from "@tiptap/react";
 import { Bold, Heading2, Heading3, Italic, Link2, List, ListOrdered, Quote, Redo2, Undo2 } from "lucide-react";
-import { cn, Tooltip } from "@novacore/frontend-next-shadcn";
+import { cn, Tooltip } from "@novacore-ecosystem/frontend-next-shadcn";
 
 function ToolbarButton({
   active,

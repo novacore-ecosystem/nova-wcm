@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { Button, EmptyState, ErrorState, FormField, Input, SkeletonList, Switch } from "@novacore/frontend-next-shadcn";
+import { Button, EmptyState, ErrorState, FormField, Input, SkeletonList, Switch } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";

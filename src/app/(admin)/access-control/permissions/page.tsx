@@ -1,4 +1,4 @@
-import { AccessControlPermissions, PermissionBoundary, PermissionManagement } from "@novacore/frontend-next-shadcn";
+import { AccessControlPermissions, PermissionBoundary, PermissionManagement } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { wcmPermissionDefinitions } from "@/features/access-control";
 

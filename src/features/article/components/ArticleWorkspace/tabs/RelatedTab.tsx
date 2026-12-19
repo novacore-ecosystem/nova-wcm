@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ExternalLink, LinkIcon } from "lucide-react";
-import { cn, EmptyState, FormField, FormSection } from "@novacore/frontend-next-shadcn";
+import { cn, EmptyState, FormField, FormSection } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { useArticleWorkspace } from "@/features/article/components/ArticleWorkspace/useArticleWorkspace";

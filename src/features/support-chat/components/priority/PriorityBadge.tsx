@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@novacore/frontend-next-shadcn";
+import { Badge } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { ConversationPriority } from "@/services/support-chat";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { KeyRound, ShieldCheck } from "lucide-react";
-import { Badge, Button, ErrorState, FormActions, FormField, FormSection, Input, PageContainer, PageHeader, Select, SkeletonList } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, ErrorState, FormActions, FormField, FormSection, Input, PageContainer, PageHeader, Select, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";

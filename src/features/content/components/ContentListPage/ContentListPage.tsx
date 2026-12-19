@@ -1,7 +1,7 @@
 "use client";
 
 import { ArchiveRestore, Loader2, Trash2 } from "lucide-react";
-import { Badge, Button, ConfirmDialog, DataTable, Input, PageContainer, PageHeader, RelativeTime, Select, Toolbar } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, ConfirmDialog, DataTable, Input, PageContainer, PageHeader, RelativeTime, Select, Toolbar } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useContentListPage, type ContentStatusFilter, type ContentVisibilityFilter } from "@/features/content/components/ContentListPage/useContentListPage";

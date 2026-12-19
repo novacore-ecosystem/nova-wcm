@@ -1,7 +1,7 @@
 "use client";
 
 import type { UseFormReturn } from "react-hook-form";
-import { FormField, Input } from "@novacore/frontend-next-shadcn";
+import { FormField, Input } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { EditMediaMetadataFormValues } from "@/features/media/media.schema";

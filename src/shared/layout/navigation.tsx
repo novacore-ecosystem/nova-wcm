@@ -20,8 +20,8 @@ import {
   MessagesSquare,
   Sparkles,
 } from "lucide-react";
-import { Permissions } from "@novacore/frontend-foundation";
-import { createAccessControlNavigation, type NavigationGroup } from "@novacore/frontend-next-shadcn";
+import { Permissions } from "@/shared/authorization/permissions";
+import { createAccessControlNavigation, type NavigationGroup } from "@novacore-ecosystem/frontend-next-shadcn";
 
 export type NavigationConfig = NavigationGroup[];
 
@@ -29,7 +29,6 @@ export type NavigationConfig = NavigationGroup[];
 const ACCESS_CONTROL_ICONS: Record<string, ReactNode> = {
   "access-control-permissions": <KeyRound className="h-4 w-4" />,
   "access-control-roles": <Users className="h-4 w-4" />,
-  "access-control-positions": <Network className="h-4 w-4" />,
   "access-control-user-permissions": <UserCog className="h-4 w-4" />,
 };
 

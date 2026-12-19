@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
-import { Badge, Button, ConfirmDialog, FormActions, LoadingState, PageContainer, PageHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, ConfirmDialog, FormActions, LoadingState, PageContainer, PageHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";

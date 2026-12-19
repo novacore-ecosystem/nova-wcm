@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { criteriaFilter, type CriteriaFilter } from "@novacore/frontend-foundation";
+import { criteriaFilter, type CriteriaFilter } from "@novacore-ecosystem/frontend-foundation";
 
 import { useAdminContentSearchQuery, useContentTypesQuery, useDeleteContentMutation, useRestoreContentMutation } from "@/features/content/api/content.queries";
 import type { ContentStatus, ContentVisibility } from "@/services/content";

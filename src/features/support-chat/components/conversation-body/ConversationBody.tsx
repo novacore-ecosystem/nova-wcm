@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { Button, SkeletonList } from "@novacore/frontend-next-shadcn";
+import { Button, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { MessageBubble } from "@/features/support-chat/components/conversation-body/MessageBubble";
 import type { ConversationMessage } from "@/services/support-chat";

@@ -4,7 +4,7 @@ import {
   HttpErrorKinds,
   isErrorResponse,
   type ApiResponse,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 
 import { env } from "@/shared/lib/env";
 

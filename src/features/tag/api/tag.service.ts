@@ -1,4 +1,4 @@
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { tagCollection, type Tag } from "@/services/tag";
 import type { TagFormValues } from "@/features/tag/tag.schema";

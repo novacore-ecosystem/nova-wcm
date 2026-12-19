@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, CardContent, CardHeader, CardTitle, FormField, Input, PasswordInput, TenantSelector } from "@novacore/frontend-next-shadcn";
+import { Button, Card, CardContent, CardHeader, CardTitle, FormField, Input, PasswordInput, TenantSelector } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";

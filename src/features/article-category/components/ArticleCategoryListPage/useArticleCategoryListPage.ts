@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { criteriaSort } from "@novacore/frontend-foundation";
-import { fromPaginatedResult, useDebouncedValue, type DataTableSortState } from "@novacore/frontend-next-shadcn";
+import { criteriaSort } from "@novacore-ecosystem/frontend-foundation";
+import { fromPaginatedResult, useDebouncedValue, type DataTableSortState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useArticleCategoriesQuery, useDeleteArticleCategoryMutation } from "@/features/article-category/api/article-category.queries";
 

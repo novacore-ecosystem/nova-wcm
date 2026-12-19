@@ -5,7 +5,7 @@ import EditorJS, { type OutputData } from "@editorjs/editorjs";
 import Header from "@editorjs/header";
 import List from "@editorjs/list";
 import Quote from "@editorjs/quote";
-import { cn } from "@novacore/frontend-next-shadcn";
+import { cn } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { EditorJsDocument } from "@/services/content";
 

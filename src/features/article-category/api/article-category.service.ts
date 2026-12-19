@@ -1,4 +1,4 @@
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { articleCategoryCollection, type ArticleCategory } from "@/services/article-category";
 import type { ArticleCategoryFormValues } from "@/features/article-category/article-category.schema";

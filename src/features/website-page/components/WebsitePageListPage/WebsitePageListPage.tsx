@@ -15,7 +15,7 @@ import {
   StatusBadge,
   Toolbar,
   type DataTableColumn,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useWebsitePageListPage } from "@/features/website-page/components/WebsitePageListPage/useWebsitePageListPage";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useDebouncedValue } from "@novacore/frontend-next-shadcn";
+import { useDebouncedValue } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import {
   useAcceptHandoverMutation,

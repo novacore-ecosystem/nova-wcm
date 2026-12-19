@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button } from "@novacore/frontend-next-shadcn";
+import { Badge, Button } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { useContentWorkspace } from "@/features/content/components/ContentWorkspace/useContentWorkspace";

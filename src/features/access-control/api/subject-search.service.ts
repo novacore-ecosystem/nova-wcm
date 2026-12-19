@@ -1,5 +1,5 @@
-import type { CriteriaRequest, PaginatedResult } from "@novacore/frontend-foundation";
-import type { SubjectDetail, SubjectOption, SubjectSearchProvider } from "@novacore/frontend-next-shadcn";
+import type { CriteriaRequest, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
+import type { SubjectDetail, SubjectOption, SubjectSearchProvider } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import {
   permissionAssignmentStore,

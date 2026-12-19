@@ -1,4 +1,4 @@
-import { UserProfilePage } from "@novacore/frontend-next-shadcn";
+import { UserProfilePage } from "@novacore-ecosystem/frontend-next-shadcn";
 
 export default function Page() {
   return <UserProfilePage />;

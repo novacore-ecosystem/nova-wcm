@@ -1,4 +1,4 @@
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { productCollection, type Product } from "@/services/product";
 import { productCategoryCollection } from "@/services/product-category";

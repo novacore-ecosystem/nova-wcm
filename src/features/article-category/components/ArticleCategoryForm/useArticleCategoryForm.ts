@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { HttpError } from "@novacore/frontend-foundation";
+import { HttpError } from "@novacore-ecosystem/frontend-foundation";
 
 import { useAppForm } from "@/shared/forms";
 import { slugify } from "@/shared/lib/slugify";

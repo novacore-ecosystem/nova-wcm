@@ -1,7 +1,7 @@
 "use client";
 
 import { Bot, Info } from "lucide-react";
-import { Badge, Button, Checkbox, FormField, Popover, Textarea } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, Checkbox, FormField, Popover, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form, useAppForm } from "@/shared/forms";
 import { AI_SKILLS, aiModeSchema, type AiModeFormValues } from "@/features/support-chat/support-chat.schema";

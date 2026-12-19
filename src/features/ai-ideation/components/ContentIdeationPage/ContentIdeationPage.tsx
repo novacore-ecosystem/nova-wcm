@@ -1,7 +1,7 @@
 "use client";
 
 import { Info, Lightbulb, Sparkles } from "lucide-react";
-import { Badge, Button, Card, CardContent, FormField, FormSection, Input, PageContainer, PageHeader, Textarea } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, Card, CardContent, FormField, FormSection, Input, PageContainer, PageHeader, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";

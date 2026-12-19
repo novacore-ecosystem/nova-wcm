@@ -1,11 +1,11 @@
-import { AccessControlPermissions, type PermissionDefinition } from "@novacore/frontend-next-shadcn";
+import { AccessControlPermissions, type PermissionDefinition } from "@novacore-ecosystem/frontend-next-shadcn";
 
 /**
  * WCM's own permission keys — one View/Manage pair per WCM module. No WCM backend exists yet
  * (see docs/plan.md §15), so these are forward-looking placeholders, following the same
  * `module:action` convention the platform's real `Permissions` catalog uses — the same honesty
  * standard already established for the shared Access Control module's own `position:*` keys
- * (see @novacore/frontend-next-shadcn's docs/access-control.md). They are NOT wired into
+ * (see @novacore-ecosystem/frontend-next-shadcn's docs/access-control.md). They are NOT wired into
  * navigation.tsx's existing route gating yet — that still deliberately gates on `Permissions.Root`
  * per the scope boundary agreed for this task; rewiring it is the pre-existing plan.md §15 decision.
  */
@@ -26,9 +26,9 @@ export const WcmPermissions = {
  *    grant "who manages Roles/Positions/Permissions" through the same catalog — 6 keys.
  *
  * Deliberately NOT the platform's full ~40-key `Permissions` catalog from
- * `@novacore/frontend-foundation` (Inventory/Warehouse/Order/Notification/Users/Tenant/System) —
+ * `@novacore-ecosystem/frontend-foundation` (Inventory/Warehouse/Order/Notification/Users/Tenant/System) —
  * WCM doesn't use those modules, so they're excluded rather than padded in (see
- * @novacore/frontend-next-shadcn's docs/access-control.md's "Permission catalog" section).
+ * @novacore-ecosystem/frontend-next-shadcn's docs/access-control.md's "Permission catalog" section).
  */
 export const wcmPermissionDefinitions: PermissionDefinition[] = [
   {
@@ -142,21 +142,5 @@ export const wcmPermissionDefinitions: PermissionDefinition[] = [
     group: "accessControl",
     groupTranslationKey: "accessControlCatalog.groups.accessControl",
     order: 4,
-  },
-  {
-    id: AccessControlPermissions.position.view,
-    translationKey: "accessControlCatalog.permissions.accessControl.positionView",
-    descriptionTranslationKey: "accessControlCatalog.descriptions.accessControl.positionView",
-    group: "accessControl",
-    groupTranslationKey: "accessControlCatalog.groups.accessControl",
-    order: 5,
-  },
-  {
-    id: AccessControlPermissions.position.manage,
-    translationKey: "accessControlCatalog.permissions.accessControl.positionManage",
-    descriptionTranslationKey: "accessControlCatalog.descriptions.accessControl.positionManage",
-    group: "accessControl",
-    groupTranslationKey: "accessControlCatalog.groups.accessControl",
-    order: 6,
   },
 ];

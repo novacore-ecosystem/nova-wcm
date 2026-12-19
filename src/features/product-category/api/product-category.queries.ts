@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { productCategoryService } from "@/features/product-category/api/product-category.service";
 import type { ProductCategoryFormValues } from "@/features/product-category/product-category.schema";

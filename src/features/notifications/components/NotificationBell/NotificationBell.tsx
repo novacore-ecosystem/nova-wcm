@@ -1,6 +1,6 @@
 "use client";
 
-import { NotificationBell as SharedNotificationBell } from "@novacore/frontend-next-shadcn";
+import { NotificationBell as SharedNotificationBell } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { NotificationDetailDialog } from "@/features/notifications/components/NotificationBell/NotificationDetailDialog";
@@ -11,7 +11,7 @@ import { toNotificationItem, type WcmNotificationItem } from "@/features/notific
 
 /**
  * Header-bar notification center — mounted once in `AdminShell` (`AdminHeader`'s `notifications`
- * slot). Built on the shared `NotificationBell` (`@novacore/frontend-next-shadcn`, Drawer/Sheet
+ * slot). Built on the shared `NotificationBell` (`@novacore-ecosystem/frontend-next-shadcn`, Drawer/Sheet
  * based) — this wrapper owns exactly the WCM-specific pieces: the real data source
  * (`useNotificationBell`, SignalR + `useInfiniteQuery`), mapping `UserNotificationSummary` onto the
  * shared `NotificationItem` shape, the per-category icon and `order` description override, and the

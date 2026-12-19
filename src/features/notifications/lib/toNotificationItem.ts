@@ -1,4 +1,4 @@
-import type { NotificationItem } from "@novacore/frontend-next-shadcn";
+import type { NotificationItem } from "@novacore-ecosystem/frontend-next-shadcn";
 import type { NotificationPriority, UserNotificationDetail, UserNotificationSummary } from "@/services/notification";
 
 /**

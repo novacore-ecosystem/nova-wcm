@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Loader2, MessagesSquare } from "lucide-react";
-import { Badge, cn, EmptyState, SearchInput, SkeletonList } from "@novacore/frontend-next-shadcn";
+import { Badge, cn, EmptyState, SearchInput, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { ConversationListItem } from "@/features/support-chat/components/conversation-list/ConversationListItem";
 import { HandoverInboxBanner } from "@/features/support-chat/components/conversation-list/HandoverInboxBanner";

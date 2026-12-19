@@ -1,6 +1,6 @@
 "use client";
 
-import { usePersistentState } from "@novacore/frontend-next-shadcn";
+import { usePersistentState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 export interface SidebarPreferences {
   collapsed: boolean;

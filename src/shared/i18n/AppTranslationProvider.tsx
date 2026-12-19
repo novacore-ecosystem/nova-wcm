@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useMemo, type ReactNode } from "react";
-import { createTranslator, TRANSLATION_RESOURCES, type Locale, type Translator } from "@novacore/frontend-foundation";
+import { createTranslator, TRANSLATION_RESOURCES, type Locale, type Translator } from "@novacore-ecosystem/frontend-foundation";
 
 import { useLocaleStore } from "@/shared/stores/locale.store";
 import { APP_DICTIONARY } from "@/shared/i18n/dictionary";
@@ -22,7 +22,7 @@ export function AppTranslationProvider({ children }: { children: ReactNode }) {
 
   const translate = useMemo<AppTranslate>(() => {
     const base: Translator = createTranslator(
-      { application: APP_DICTIONARY, fallback: TRANSLATION_RESOURCES },
+      { layers: [APP_DICTIONARY, TRANSLATION_RESOURCES] },
       { locale: locale as Locale, onMissingKey: "key" },
     );
 

@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { criteriaFilter, criteriaSort, type CriteriaRequest } from "@novacore/frontend-foundation";
-import { useDebouncedValue, type DataTablePaginationState } from "@novacore/frontend-next-shadcn";
+import { criteriaFilter, criteriaSort, type CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
+import { useDebouncedValue, type DataTablePaginationState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import {
   useDeleteProductCategoryMutation,

@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageSquareDashed } from "lucide-react";
-import { EmptyState, ErrorState, LoadingState } from "@novacore/frontend-next-shadcn";
+import { EmptyState, ErrorState, LoadingState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { ConversationHeader } from "@/features/support-chat/components/conversation-header/ConversationHeader";
 import { ConversationBody } from "@/features/support-chat/components/conversation-body/ConversationBody";

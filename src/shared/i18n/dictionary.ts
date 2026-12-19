@@ -1,4 +1,4 @@
-import type { TranslationDictionary } from "@novacore/frontend-foundation";
+import type { TranslationDictionary } from "@novacore-ecosystem/frontend-foundation";
 
 /**
  * nova-wcm's own application dictionary, layered above frontend-foundation's

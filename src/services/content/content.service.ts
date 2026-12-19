@@ -1,4 +1,4 @@
-import type { ApiResponse, CriteriaRequest, CursorPaginatedResult } from "@novacore/frontend-foundation";
+import type { ApiResponse, CriteriaRequest, CursorPaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "@/services/content/_base";

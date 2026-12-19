@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SLUG_REGEX } from "@novacore/frontend-foundation";
+import { SLUG_REGEX } from "@novacore-ecosystem/frontend-foundation";
 
 const editorJsBlockSchema = z.object({
   id: z.string().optional(),

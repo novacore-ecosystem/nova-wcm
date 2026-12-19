@@ -10,7 +10,7 @@ import {
   NotificationItemContent,
   RelativeTime,
   type BadgeVariant,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useNotificationDetailQuery } from "@/features/notifications/api/notification.queries";
 import { notificationRenderConfig, notificationRenderKey } from "@/features/notifications/lib/notificationContentRenderers";

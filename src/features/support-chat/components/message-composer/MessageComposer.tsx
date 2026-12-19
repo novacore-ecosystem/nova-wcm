@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Paperclip, Send, Smile } from "lucide-react";
-import { Button, Textarea, Tooltip } from "@novacore/frontend-next-shadcn";
+import { Button, Textarea, Tooltip } from "@novacore-ecosystem/frontend-next-shadcn";
 
 /**
  * Text-only today, but the slots for attachments/emoji are already here so the composer doesn't

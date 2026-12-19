@@ -13,7 +13,7 @@ import {
   Select,
   StatusBadge,
   Toolbar,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useArticleListPage, type ArticleStatusFilter } from "@/features/article/components/ArticleListPage/useArticleListPage";

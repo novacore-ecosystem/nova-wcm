@@ -1,7 +1,7 @@
 "use client";
 
-import { HttpError } from "@novacore/frontend-foundation";
-import { LoadingState } from "@novacore/frontend-next-shadcn";
+import { HttpError } from "@novacore-ecosystem/frontend-foundation";
+import { LoadingState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { usePublishedContentQuery } from "@/features/content/api/content.queries";
 import { ContentBlocksRenderer } from "@/features/content/components/ContentBlocksRenderer";

@@ -1,4 +1,4 @@
-import type { AccessControlSubjectType } from "@novacore/frontend-next-shadcn";
+import type { AccessControlSubjectType } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
 
@@ -32,38 +32,11 @@ const assignments = new Map<string, string[]>([
       "permission:manage",
       "role:view",
       "role:manage",
-      "position:view",
-      "position:manage",
     ],
   ],
   [key("role", "role-content-editor"), ["content:view", "content:manage", "media:view", "media:manage"]],
   [key("role", "role-catalog-manager"), ["catalog:view", "catalog:manage"]],
   [key("role", "role-viewer"), ["content:view", "catalog:view", "media:view", "website:view", "settings:view"]],
-  [
-    key("position", "pos-giam-doc"),
-    [
-      "content:view",
-      "content:manage",
-      "catalog:view",
-      "catalog:manage",
-      "media:view",
-      "media:manage",
-      "website:view",
-      "website:manage",
-      "settings:view",
-      "settings:manage",
-      "permission:view",
-      "permission:manage",
-      "role:view",
-      "role:manage",
-      "position:view",
-      "position:manage",
-    ],
-  ],
-  [key("position", "pos-truong-phong-noi-dung"), ["content:view", "content:manage", "media:view", "media:manage", "role:view"]],
-  [key("position", "pos-truong-phong-kinh-doanh"), ["catalog:view", "catalog:manage", "website:view"]],
-  [key("position", "pos-bien-tap-vien"), ["content:view", "media:view"]],
-  [key("position", "pos-nhan-vien-ban-hang"), ["catalog:view"]],
   // A couple of direct user grants, so User Permission Assignment's single-select path has
   // something pre-checked to demonstrate — ids match `subject.mock.ts`.
   [key("user", "subj-002"), ["content:view", "content:manage"]],
@@ -78,7 +51,7 @@ export const permissionAssignmentStore = {
   /**
    * Applies an explicit `{ grant, revoke }` delta — never a full replacement — matching the shared
    * package's `PermissionAssignmentService.assignPermissions` contract (see
-   * `@novacore/frontend-next-shadcn/docs/access-control.md`'s "Grant/revoke semantics"). Anything
+   * `@novacore-ecosystem/frontend-next-shadcn/docs/access-control.md`'s "Grant/revoke semantics"). Anything
    * this subject holds outside `grant`/`revoke` (e.g. seeded permissions no caller mentioned) is
    * left untouched by construction — there is no "diff the full list" step here at all.
    */

@@ -1,4 +1,4 @@
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
 import type { WebsitePage, WebsitePageStatus } from "@/services/website-page/website-page.types";

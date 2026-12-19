@@ -1,23 +1,17 @@
-import type { CriteriaRequest, PaginatedResult } from "@novacore/frontend-foundation";
+import type { CriteriaRequest, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 import {
-  buildPositionTree,
   type AccessControlServices,
   type AssignedPermissions,
   type AuditLogChangeItem,
-  type PositionInput,
-  type PositionRecord,
-  type PositionTreeNode,
   type RoleInput,
   type RoleRecord,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import {
   auditLogStore,
   permissionAssignmentStore,
-  positionCollection,
   roleAssignmentStore,
   roleCollection,
-  type MockPosition,
   type MockRole,
 } from "@/services/access-control";
 
@@ -51,10 +45,6 @@ async function toRoleRecord(row: MockRole): Promise<RoleRecord> {
   return { id: row.id, name: row.name, description: row.description, permissionCount: permissionIds.length };
 }
 
-function toPositionRecord(row: MockPosition): PositionRecord {
-  return { id: row.id, name: row.name, code: row.code, description: row.description, parentId: row.parentId };
-}
-
 const roles: AccessControlServices["roles"] = {
   async getList(request: CriteriaRequest): Promise<PaginatedResult<RoleRecord>> {
     const page = await roleCollection.list(request);
@@ -79,48 +69,6 @@ const roles: AccessControlServices["roles"] = {
   async delete(id) {
     await roleCollection.remove(id);
     permissionAssignmentStore.remove("role", id);
-  },
-};
-
-const positions: AccessControlServices["positions"] = {
-  async getList(request: CriteriaRequest): Promise<PaginatedResult<PositionRecord>> {
-    const page = await positionCollection.list(request);
-    return { ...page, items: page.items.map(toPositionRecord) };
-  },
-  async getTree(): Promise<PositionTreeNode[]> {
-    const rows = await positionCollection.listAll();
-    return buildPositionTree(rows.map(toPositionRecord));
-  },
-  async getById(id) {
-    try {
-      return toPositionRecord(await positionCollection.get(id));
-    } catch {
-      return null;
-    }
-  },
-  async create(input: PositionInput) {
-    const row = await positionCollection.create({
-      id: `pos-${Date.now()}`,
-      name: input.name,
-      code: input.code,
-      description: input.description,
-      parentId: input.parentId,
-    });
-    return toPositionRecord(row);
-  },
-  async update(id, input: PositionInput) {
-    const row = await positionCollection.update(id, {
-      name: input.name,
-      code: input.code,
-      description: input.description,
-      parentId: input.parentId,
-    });
-    return toPositionRecord(row);
-  },
-  async delete(id) {
-    await positionCollection.remove(id);
-    permissionAssignmentStore.remove("position", id);
-    roleAssignmentStore.remove("position", id);
   },
 };
 
@@ -209,7 +157,7 @@ const auditLogs: AccessControlServices["auditLogs"] = {
 /**
  * The WCM-specific `AccessControlServices` adapter — the only integration code the shared
  * Access Control module requires beyond its `permissions` catalog prop (see
- * @novacore/frontend-next-shadcn/docs/access-control.md). Backed by mock collections today, same
+ * @novacore-ecosystem/frontend-next-shadcn/docs/access-control.md). Backed by mock collections today, same
  * as every other WCM feature (no WCM backend exists yet); swapping these objects' bodies for real
  * `httpClient` calls is the entire future migration, with zero changes required in the shared UI.
  *
@@ -218,4 +166,4 @@ const auditLogs: AccessControlServices["auditLogs"] = {
  * above is a deliberately simple stand-in for what a real backend would just return as an
  * already-resolved display name.
  */
-export const accessControlServices: AccessControlServices = { roles, positions, assignments, roleAssignments, auditLogs };
+export const accessControlServices: AccessControlServices = { roles, assignments, roleAssignments, auditLogs };

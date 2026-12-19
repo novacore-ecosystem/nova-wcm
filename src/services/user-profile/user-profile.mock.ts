@@ -1,4 +1,4 @@
-import type { UserProfileCapabilities, UserProfileData, UserProfileUpdateInput } from "@novacore/frontend-next-shadcn";
+import type { UserProfileCapabilities, UserProfileData, UserProfileUpdateInput } from "@novacore-ecosystem/frontend-next-shadcn";
 import { useSessionStore } from "@/shared/stores/session.store";
 
 /**

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AccessControlPermissions, PermissionBoundary, RoleEditorPage } from "@novacore/frontend-next-shadcn";
+import { AccessControlPermissions, PermissionBoundary, RoleEditorPage } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { wcmPermissionDefinitions } from "@/features/access-control";
 

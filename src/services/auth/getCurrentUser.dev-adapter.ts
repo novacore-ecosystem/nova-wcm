@@ -1,4 +1,4 @@
-import { Permissions } from "@novacore/frontend-foundation";
+import { Permissions } from "@/shared/authorization/permissions";
 
 export interface CurrentUser {
   id: string;

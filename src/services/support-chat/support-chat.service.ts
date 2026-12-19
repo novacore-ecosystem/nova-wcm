@@ -1,4 +1,4 @@
-import type { ApiResponse } from "@novacore/frontend-foundation";
+import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "@/services/support-chat/_base";

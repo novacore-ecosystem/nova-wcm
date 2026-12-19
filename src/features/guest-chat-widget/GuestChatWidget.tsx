@@ -25,7 +25,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
-import { Button, Input, Textarea } from "@novacore/frontend-next-shadcn";
+import { Button, Input, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { env } from "@/shared/lib/env";
 

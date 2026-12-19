@@ -1,7 +1,7 @@
 "use client";
 
 import { Info } from "lucide-react";
-import { HowTo, PageContainer, PageHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@novacore/frontend-next-shadcn";
+import { HowTo, PageContainer, PageHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { NavigationMenuEditor } from "@/features/website-navigation/components/WebsiteNavigationPage/NavigationMenuEditor";

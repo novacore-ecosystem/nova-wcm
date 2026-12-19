@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useDebouncedValue } from "@novacore/frontend-next-shadcn";
+import { useDebouncedValue } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppForm } from "@/shared/forms";
 import { slugify } from "@/shared/lib/slugify";

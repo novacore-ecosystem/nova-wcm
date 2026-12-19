@@ -1,4 +1,4 @@
-import type { AccessControlSubjectType } from "@novacore/frontend-next-shadcn";
+import type { AccessControlSubjectType } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
 
@@ -66,8 +66,6 @@ const entriesBySubject = new Map<string, MockAuditLogEntry[]>([
           "permission:manage",
           "role:view",
           "role:manage",
-          "position:view",
-          "position:manage",
         ],
         revokedPermissionIds: [],
         grantedRoleIds: [],

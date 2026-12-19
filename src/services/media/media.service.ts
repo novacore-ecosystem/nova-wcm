@@ -1,4 +1,4 @@
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
 import { useSessionStore } from "@/shared/stores/session.store";

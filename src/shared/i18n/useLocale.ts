@@ -1,6 +1,6 @@
 "use client";
 
-import { getSupportedLocales, type Locale } from "@novacore/frontend-foundation";
+import { getSupportedLocales, type Locale } from "@novacore-ecosystem/frontend-foundation";
 import { useLocaleStore } from "@/shared/stores/locale.store";
 
 export interface LocaleOption {

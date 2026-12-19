@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@novacore/frontend-next-shadcn";
-import { FormField, FormSection, Input, Select, Textarea } from "@novacore/frontend-next-shadcn";
+import { cn } from "@novacore-ecosystem/frontend-next-shadcn";
+import { FormField, FormSection, Input, Select, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { ARTICLE_AUTHORS } from "@/features/article/components/ArticleWorkspace/useArticleForm";

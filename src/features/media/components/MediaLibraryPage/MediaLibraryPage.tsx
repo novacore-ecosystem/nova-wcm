@@ -14,7 +14,7 @@ import {
   Select,
   SkeletonList,
   Toolbar,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useMediaLibraryPage, type MediaTypeFilter } from "@/features/media/components/MediaLibraryPage/useMediaLibraryPage";

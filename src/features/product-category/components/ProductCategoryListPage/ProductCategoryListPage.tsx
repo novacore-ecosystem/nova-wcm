@@ -14,7 +14,7 @@ import {
   Select,
   StatusBadge,
   Toolbar,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useProductCategoryListPage, type ProductCategoryStatusFilter } from "./useProductCategoryListPage";

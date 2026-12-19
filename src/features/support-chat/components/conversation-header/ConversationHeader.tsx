@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, MessagesSquare, UserPlus, Users } from "lucide-react";
-import { Badge, Button } from "@novacore/frontend-next-shadcn";
+import { Badge, Button } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { AiModeControl } from "@/features/support-chat/components/ai/AiModeControl";
 import { PriorityBadge } from "@/features/support-chat/components/priority/PriorityBadge";

@@ -12,7 +12,7 @@ import {
   SearchInput,
   StatusBadge,
   Toolbar,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useArticleCategoryListPage } from "@/features/article-category/components/ArticleCategoryListPage/useArticleCategoryListPage";

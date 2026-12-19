@@ -1,4 +1,4 @@
-import type { ThemeConfig, ThemeTokens } from "@novacore/frontend-next-shadcn";
+import type { ThemeConfig, ThemeTokens } from "@novacore-ecosystem/frontend-next-shadcn";
 
 /**
  * A warm, editorial sidebar chrome — distinct from nova-console's navy — so this product reads

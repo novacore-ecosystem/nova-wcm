@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleCheck, MessagesSquare, Users } from "lucide-react";
-import { Badge, Button, cn, RelativeTime } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, cn, RelativeTime } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { PriorityBadge } from "@/features/support-chat/components/priority/PriorityBadge";
 import type { ConversationListEntry } from "@/features/support-chat/components/conversation-list/useConversationListPane";

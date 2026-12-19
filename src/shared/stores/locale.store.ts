@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { DEFAULT_LOCALE, type Locale } from "@novacore/frontend-foundation";
+import { DEFAULT_LOCALE, type Locale } from "@novacore-ecosystem/frontend-foundation";
 
 const LOCALE_STORAGE_KEY = "nova-wcm.locale";
 

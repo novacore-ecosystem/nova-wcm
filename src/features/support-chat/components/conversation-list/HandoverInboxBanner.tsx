@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRightLeft, Check, X } from "lucide-react";
-import { Badge, Button, RelativeTime } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, RelativeTime } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { HandoverInvitation } from "@/services/support-chat";
 

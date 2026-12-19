@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useDebouncedValue, type DataTablePaginationState } from "@novacore/frontend-next-shadcn";
-import { CriteriaOperators, type CriteriaRequest } from "@novacore/frontend-foundation";
+import { useDebouncedValue, type DataTablePaginationState } from "@novacore-ecosystem/frontend-next-shadcn";
+import { CriteriaOperators, type CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { useAppForm } from "@/shared/forms";
 import {

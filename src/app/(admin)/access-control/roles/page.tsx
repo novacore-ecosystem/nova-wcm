@@ -1,6 +1,6 @@
 "use client";
 
-import { AccessControlPermissions, PermissionBoundary, RoleManagement } from "@novacore/frontend-next-shadcn";
+import { AccessControlPermissions, PermissionBoundary, RoleManagement } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { wcmPermissionDefinitions } from "@/features/access-control";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormField, FormSection, Input, RelativeTime, Select, Switch } from "@novacore/frontend-next-shadcn";
+import { FormField, FormSection, Input, RelativeTime, Select, Switch } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { useArticleWorkspace } from "@/features/article/components/ArticleWorkspace/useArticleWorkspace";

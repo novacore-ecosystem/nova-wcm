@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, FormField, FormSection, Input, Select } from "@novacore/frontend-next-shadcn";
+import { Badge, FormField, FormSection, Input, Select } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { CONTENT_VISIBILITY_VALUES } from "@/features/content/content.schema";

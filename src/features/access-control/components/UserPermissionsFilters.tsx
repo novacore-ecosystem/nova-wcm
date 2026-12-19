@@ -1,7 +1,7 @@
 "use client";
 
-import type { CriteriaFilter } from "@novacore/frontend-foundation";
-import { Select, type SelectOption } from "@novacore/frontend-next-shadcn";
+import type { CriteriaFilter } from "@novacore-ecosystem/frontend-foundation";
+import { Select, type SelectOption } from "@novacore-ecosystem/frontend-next-shadcn";
 
 const ALL_VALUE = "all";
 

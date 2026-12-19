@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SLUG_REGEX } from "@novacore/frontend-foundation";
+import { SLUG_REGEX } from "@novacore-ecosystem/frontend-foundation";
 
 export const productSchema = z.object({
   name: z.string().min(1, "Name is required").max(120, "Keep it under 120 characters"),

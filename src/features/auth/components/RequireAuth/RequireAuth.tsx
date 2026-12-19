@@ -1,7 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { LoadingState, type InitialAuthState } from "@novacore/frontend-next-shadcn";
+import { LoadingState } from "@novacore-ecosystem/frontend-next-shadcn";
+
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
 import { useRequireAuth } from "@/features/auth/components/RequireAuth/useRequireAuth";
 

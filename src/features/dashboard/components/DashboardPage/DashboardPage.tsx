@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FileText, Image as ImageIcon, Newspaper, Package, PenLine, Search, Upload } from "lucide-react";
-import { ErrorState, PageContainer, PageHeader, RelativeTime, SkeletonList, StatCard, StatCardRow } from "@novacore/frontend-next-shadcn";
+import { ErrorState, PageContainer, PageHeader, RelativeTime, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useDashboardSummaryQuery, useRecentActivityQuery } from "@/features/dashboard/api/dashboard.queries";

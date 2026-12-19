@@ -1,7 +1,7 @@
 "use client";
 
 import { Bot, Info } from "lucide-react";
-import { cn } from "@novacore/frontend-next-shadcn";
+import { cn } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { ConversationMessage } from "@/services/support-chat";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, BarChart3, Info, RefreshCcw, Sparkles } from "lucide-react";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, RelativeTime } from "@novacore/frontend-next-shadcn";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, RelativeTime } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { ContentEvaluationState } from "@/features/article/ai/useContentEvaluation";
 
