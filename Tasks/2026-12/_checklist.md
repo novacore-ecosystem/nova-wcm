@@ -5,3 +5,4 @@
 - [ ] 2026-12-003 Simple user management module (2026-12-003-user-management.md)
 - [ ] 2026-12-004 Real assigned tab and typing indicator (2026-12-004-assigned-tab-and-typing.md)
 - [ ] 2026-12-005 Use the published @novacore-ecosystem packages instead of file: references (2026-12-005-packages-from-registry.md)
+- [x] 2026-12-006 Adopt the renamed packages and the token session (2026-12-006-adopt-foundation-0-2-0.md)
