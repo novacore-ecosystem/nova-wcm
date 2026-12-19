@@ -1,149 +1,156 @@
 import type {
   ConversationDetail,
-  ConversationLifecycle,
   ConversationMessage,
   ConversationPriority,
   ConversationStatus,
   ConversationType,
   HandoverInvitation,
+  MessageAttachment,
   MessageFormat,
   MessageSenderType,
   MessageType,
   QueueConversationItem,
 } from "@/services/support-chat/support-chat.types";
 
-/**
- * Chat.API returns Chat.Domain's enums as their raw numeric ordinal (no `JsonStringEnumConverter`
- * is registered anywhere in Chat.API/BuildingBlock.Web — only `BuildingBlock.Criteria`'s
- * `CriteriaOperator` gets one). Property names arrive camelCase — ASP.NET Core minimal APIs'
- * (Carter's) default `JsonOptions`, since nothing in Chat.API overrides it. Both assumptions are
- * unverified against a live response (Chat Service isn't wired into local docker-compose /
- * gateway config yet — see STATUS.md's external-blockers section) — if wrong, this file is the
- * only place that needs fixing.
- */
-const CONVERSATION_STATUS: Record<number, ConversationStatus> = { 1: "queued", 2: "open", 3: "pending", 4: "closed" };
-const CONVERSATION_TYPE: Record<number, ConversationType> = { 1: "oneToOne", 2: "group" };
-const CONVERSATION_LIFECYCLE: Record<number, ConversationLifecycle> = { 1: "session", 2: "persistent" };
-const CONVERSATION_PRIORITY: Record<number, ConversationPriority> = { 1: "low", 2: "normal", 3: "high", 4: "urgent" };
-const MESSAGE_SENDER_TYPE: Record<number, MessageSenderType> = { 1: "user", 2: "system", 3: "bot", 4: "service", 5: "ai" };
-const MESSAGE_FORMAT: Record<number, MessageFormat> = { 1: "plainText", 2: "markdown" };
-/** Domain has more (Poll/Task/Schedule/Structured/...) — anything unrecognized renders as "text" rather than crashing on an unknown value. */
-const MESSAGE_TYPE: Record<number, MessageType> = { 1: "text", 2: "image", 3: "file", 4: "sticker", 5: "system" };
+/** The service writes enums as their names ("Open"); a numeric value is tolerated and falls back */
+function lowerFirst<T extends string>(raw: string | number | null | undefined, fallback: T): T {
+  if (typeof raw !== "string" || raw.length === 0) return fallback;
+  return (raw[0].toLowerCase() + raw.slice(1)) as T;
+}
 
-function mapEnum<T>(table: Record<number, T>, raw: number, fallback: T): T {
-  return table[raw] ?? fallback;
+export interface RawAttachmentDto {
+  id: string;
+  type: string;
+  fileName: string;
+  contentType: string;
+  size: number;
+  url: string;
+  width?: number | null;
+  height?: number | null;
 }
 
 export interface RawChatMessageDto {
   id: string;
   conversationId: string;
-  senderUserId?: string | null;
-  senderType: number;
   sequence: number;
-  type: number;
+  senderId?: string | null;
+  senderType: string;
+  type: string;
   content: string;
-  format: number;
+  format: string;
+  status?: string;
   createdAt: string;
+  attachments?: RawAttachmentDto[];
+}
+
+function mapAttachment(raw: RawAttachmentDto): MessageAttachment {
+  return {
+    id: raw.id,
+    type: lowerFirst(raw.type, "file"),
+    fileName: raw.fileName,
+    contentType: raw.contentType,
+    size: raw.size,
+    url: raw.url,
+    width: raw.width ?? undefined,
+    height: raw.height ?? undefined,
+  };
 }
 
 export function mapMessage(raw: RawChatMessageDto): ConversationMessage {
   return {
     id: raw.id,
     conversationId: raw.conversationId,
-    senderUserId: raw.senderUserId ?? undefined,
-    senderType: mapEnum(MESSAGE_SENDER_TYPE, raw.senderType, "user"),
+    senderUserId: raw.senderId ?? undefined,
+    senderType: lowerFirst<MessageSenderType>(raw.senderType, "user"),
     sequence: raw.sequence,
-    type: mapEnum(MESSAGE_TYPE, raw.type, "text"),
+    type: lowerFirst<MessageType>(raw.type, "text"),
     content: raw.content,
-    format: mapEnum(MESSAGE_FORMAT, raw.format, "plainText"),
+    format: lowerFirst<MessageFormat>(raw.format, "plainText"),
     createdAt: raw.createdAt,
+    isRecalled: raw.status === "Recalled",
+    attachments: (raw.attachments ?? []).map(mapAttachment),
   };
 }
 
-export interface RawConversationQueueItemDto {
-  conversationId: string;
-  queueId: string;
-  enqueuedAt: string;
-  priority: number;
-  title?: string | null;
-  type: number;
-  conversationPriority: number;
+export interface RawConversationSummaryDto {
+  id: string;
+  type: string;
+  status: string;
+  title: string;
+  queueId?: string | null;
+  assigneeId?: string | null;
+  priority: string;
+  reason: string;
+  lastActivityAt: string;
 }
 
-export function mapQueueItem(raw: RawConversationQueueItemDto): QueueConversationItem {
+export function mapQueueItem(raw: RawConversationSummaryDto): QueueConversationItem {
   return {
-    conversationId: raw.conversationId,
-    queueId: raw.queueId,
-    enqueuedAt: raw.enqueuedAt,
-    queuePriority: raw.priority,
-    title: raw.title ?? undefined,
-    type: mapEnum(CONVERSATION_TYPE, raw.type, "oneToOne"),
-    priority: mapEnum(CONVERSATION_PRIORITY, raw.conversationPriority, "normal"),
+    conversationId: raw.id,
+    queueId: raw.queueId ?? "",
+    enqueuedAt: raw.lastActivityAt,
+    title: raw.title || undefined,
+    reason: raw.reason || undefined,
+    type: lowerFirst<ConversationType>(raw.type, "support"),
+    priority: lowerFirst<ConversationPriority>(raw.priority, "normal"),
   };
 }
 
-export interface RawGetConversationResponse {
+export interface RawConversationDto {
   id: string;
-  type: number;
-  lifecycle: number;
-  status: number;
-  title?: string | null;
-  description?: string | null;
-  avatar?: string | null;
-  reason?: string | null;
-  priority: number;
-  closedAt?: string | null;
-  lastActivityAt: string;
+  type: string;
+  status: string;
+  title: string;
+  description: string;
+  avatarUrl: string;
+  assigneeId?: string | null;
+  priority: string;
+  reason: string;
   lastMessageSequence: number;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface RawGetConversationStatusResponse {
-  id: string;
-  status: number;
-  title?: string | null;
-  assignedUserId?: string | null;
   lastActivityAt: string;
+  createdAt: string;
+  closedAt?: string | null;
 }
 
-export function mapConversationStatus(raw: RawGetConversationStatusResponse): Pick<ConversationDetail, "id" | "status" | "title" | "assignedUserId" | "lastActivityAt"> {
+export interface RawSupportRecordDto {
+  conversation: RawConversationDto;
+  tagIds: string[];
+}
+
+export function mapConversationDetail(record: RawSupportRecordDto): ConversationDetail {
+  const raw = record.conversation;
   return {
     id: raw.id,
-    status: mapEnum(CONVERSATION_STATUS, raw.status, "queued"),
-    title: raw.title ?? undefined,
-    assignedUserId: raw.assignedUserId ?? undefined,
+    type: lowerFirst<ConversationType>(raw.type, "support"),
+    status: lowerFirst<ConversationStatus>(raw.status, "queued"),
+    title: raw.title || undefined,
+    description: raw.description || undefined,
+    avatar: raw.avatarUrl || undefined,
+    reason: raw.reason || undefined,
+    priority: lowerFirst<ConversationPriority>(raw.priority, "normal"),
+    closedAt: raw.closedAt ?? undefined,
     lastActivityAt: raw.lastActivityAt,
+    lastMessageSequence: raw.lastMessageSequence,
+    createdAt: raw.createdAt,
+    assignedUserId: raw.assigneeId ?? undefined,
   };
 }
 
-export function mapConversationDetail(conversation: RawGetConversationResponse, status?: RawGetConversationStatusResponse): ConversationDetail {
-  return {
-    id: conversation.id,
-    type: mapEnum(CONVERSATION_TYPE, conversation.type, "oneToOne"),
-    lifecycle: mapEnum(CONVERSATION_LIFECYCLE, conversation.lifecycle, "session"),
-    status: mapEnum(CONVERSATION_STATUS, conversation.status, "queued"),
-    title: conversation.title ?? undefined,
-    description: conversation.description ?? undefined,
-    avatar: conversation.avatar ?? undefined,
-    reason: conversation.reason ?? undefined,
-    priority: mapEnum(CONVERSATION_PRIORITY, conversation.priority, "normal"),
-    closedAt: conversation.closedAt ?? undefined,
-    lastActivityAt: conversation.lastActivityAt,
-    lastMessageSequence: conversation.lastMessageSequence,
-    createdAt: conversation.createdAt,
-    updatedAt: conversation.updatedAt,
-    assignedUserId: status?.assignedUserId ?? undefined,
-  };
-}
-
-export interface RawHandoverInvitationDto {
-  transferRequestId: string;
+export interface RawTransferDto {
+  id: string;
   conversationId: string;
   fromUserId: string;
+  status: string;
+  reason: string;
   requestedAt: string;
 }
 
-export function mapHandoverInvitation(raw: RawHandoverInvitationDto): HandoverInvitation {
-  return { transferRequestId: raw.transferRequestId, conversationId: raw.conversationId, fromUserId: raw.fromUserId, requestedAt: raw.requestedAt };
+export function mapHandoverInvitation(raw: RawTransferDto): HandoverInvitation {
+  return {
+    transferRequestId: raw.id,
+    conversationId: raw.conversationId,
+    fromUserId: raw.fromUserId,
+    reason: raw.reason || undefined,
+    requestedAt: raw.requestedAt,
+  };
 }

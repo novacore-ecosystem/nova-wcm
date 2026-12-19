@@ -3,16 +3,26 @@
  * `byte` enum ordinals — the wire format is the number, these string unions are this app's own
  * display-friendly mapping (see `support-chat.mappers.ts`).
  */
-export type ConversationStatus = "queued" | "open" | "pending" | "closed";
-export type ConversationType = "oneToOne" | "group";
-export type ConversationLifecycle = "session" | "persistent";
+export type ConversationStatus = "queued" | "open" | "closed";
+export type ConversationType = "direct" | "group" | "support";
 export type ConversationPriority = "low" | "normal" | "high" | "urgent";
 
-export type MessageSenderType = "user" | "system" | "bot" | "service" | "ai";
+export type MessageSenderType = "user" | "guest" | "system" | "bot" | "service" | "ai";
 export type MessageFormat = "plainText" | "markdown";
 
 /** `Message.Type` has more values in the domain (Poll/Task/Schedule/Structured/...) — only the ones this UI actually renders are modeled; anything else falls back to a generic text render. */
-export type MessageType = "text" | "image" | "file" | "sticker" | "system";
+export type MessageType = "text" | "image" | "file" | "system";
+
+export interface MessageAttachment {
+  id: string;
+  type: "image" | "file" | "video" | "audio";
+  fileName: string;
+  contentType: string;
+  size: number;
+  url: string;
+  width?: number;
+  height?: number;
+}
 
 /**
  * `ChatMessageDto` verbatim (both the SignalR push payload and `ChatHub.RecoverMessages`' item
@@ -28,6 +38,8 @@ export interface ConversationMessage {
   content: string;
   format: MessageFormat;
   createdAt: string;
+  isRecalled: boolean;
+  attachments: MessageAttachment[];
 }
 
 /**
@@ -40,7 +52,7 @@ export interface QueueConversationItem {
   conversationId: string;
   queueId: string;
   enqueuedAt: string;
-  queuePriority: number;
+  reason?: string;
   title?: string;
   type: ConversationType;
   priority: ConversationPriority;
@@ -55,7 +67,6 @@ export interface QueueConversationItem {
 export interface ConversationDetail {
   id: string;
   type: ConversationType;
-  lifecycle: ConversationLifecycle;
   status: ConversationStatus;
   title?: string;
   description?: string;
@@ -66,7 +77,6 @@ export interface ConversationDetail {
   lastActivityAt: string;
   lastMessageSequence: number;
   createdAt: string;
-  updatedAt: string;
   /** From `GetConversationStatusResponse` only — undefined until that call resolves. */
   assignedUserId?: string;
 }
@@ -76,6 +86,7 @@ export interface HandoverInvitation {
   transferRequestId: string;
   conversationId: string;
   fromUserId: string;
+  reason?: string;
   requestedAt: string;
 }
 

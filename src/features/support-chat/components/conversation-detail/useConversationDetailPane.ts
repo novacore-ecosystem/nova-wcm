@@ -5,8 +5,8 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { conversationKeys, useClaimConversationMutation, useCloseConversationMutation, useConversationDetailQuery } from "@/features/support-chat/api/support-chat.queries";
 import { useChatOwnershipStore } from "@/shared/stores/chat-ownership.store";
-import { joinConversation, leaveConversation, onConversationClosed, onReceiveMessage, onUserStoppedTyping, onUserTyping, recoverMessages, startTyping, stopTyping } from "@/shared/lib/realtime/chat-hub";
-import { mapMessage, supportChatService } from "@/services/support-chat/support-chat.service";
+import { onMessageChanged, onMessageReceived } from "@/shared/lib/realtime/chat-hub";
+import { supportChatService } from "@/services/support-chat/support-chat.service";
 import type { AiModeFormValues } from "@/features/support-chat/support-chat.schema";
 import type { AiModeConfig, ConversationMessage } from "@/services/support-chat";
 
@@ -40,22 +40,20 @@ export function useConversationDetailPane(conversationId: string | null) {
 
   const [messages, setMessages] = useState<ConversationMessage[]>([]);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
-  const [typingUserIds, setTypingUserIds] = useState<Set<string>>(new Set());
   const [myMessageIds, setMyMessageIds] = useState<Set<string>>(new Set());
   const [isSending, setIsSending] = useState(false);
   const [aiMode, setAiMode] = useState<AiModeConfig>(noAiMode());
 
   useEffect(() => {
     setMessages([]);
-    setTypingUserIds(new Set());
     setMyMessageIds(new Set());
     setAiMode(noAiMode());
     if (!conversationId) return;
 
     let cancelled = false;
     setIsLoadingMessages(true);
-    joinConversation(conversationId)
-      .then(() => recoverMessages(conversationId, 0))
+    supportChatService
+      .listMessages(conversationId)
       .then((history) => {
         if (!cancelled) setMessages(history);
       })
@@ -64,35 +62,19 @@ export function useConversationDetailPane(conversationId: string | null) {
         if (!cancelled) setIsLoadingMessages(false);
       });
 
-    const offReceive = onReceiveMessage((raw) => {
-      if (raw.conversationId !== conversationId) return;
-      const message = mapMessage(raw);
+        const offReceive = onMessageReceived((message) => {
+      if (message.conversationId !== conversationId) return;
       setMessages((current) => (current.some((existing) => existing.id === message.id) ? current : [...current, message]));
     });
-    const offClosed = onConversationClosed((closedConversationId) => {
-      if (closedConversationId !== conversationId) return;
-      queryClient.invalidateQueries({ queryKey: conversationKeys.detail(closedConversationId) });
-    });
-    const offTyping = onUserTyping((typingConversationId, userId) => {
-      if (typingConversationId !== conversationId) return;
-      setTypingUserIds((current) => new Set(current).add(userId));
-    });
-    const offStoppedTyping = onUserStoppedTyping((typingConversationId, userId) => {
-      if (typingConversationId !== conversationId) return;
-      setTypingUserIds((current) => {
-        const next = new Set(current);
-        next.delete(userId);
-        return next;
-      });
+    const offChanged = onMessageChanged((message) => {
+      if (message.conversationId !== conversationId) return;
+      setMessages((current) => current.map((existing) => (existing.id === message.id ? message : existing)));
     });
 
     return () => {
       cancelled = true;
       offReceive();
-      offClosed();
-      offTyping();
-      offStoppedTyping();
-      void leaveConversation(conversationId);
+      offChanged();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conversationId]);
@@ -106,9 +88,9 @@ export function useConversationDetailPane(conversationId: string | null) {
     if (!conversationId || !canReply) return;
     setIsSending(true);
     try {
-      const { messageId } = await supportChatService.sendMessage(conversationId, content);
-      setMyMessageIds((current) => new Set(current).add(messageId));
-      void stopTyping(conversationId);
+      const sent = await supportChatService.sendMessage(conversationId, content);
+      setMyMessageIds((current) => new Set(current).add(sent.id));
+      setMessages((current) => (current.some((existing) => existing.id === sent.id) ? current : [...current, sent]));
     } finally {
       setIsSending(false);
     }
@@ -124,13 +106,10 @@ export function useConversationDetailPane(conversationId: string | null) {
     closeMutation.mutate(conversationId);
   }
 
-  function notifyTyping() {
-    if (conversationId && canReply) void startTyping(conversationId);
-  }
+  // The chat hub has no typing signal
+  function notifyTyping() {}
 
-  function notifyStoppedTyping() {
-    if (conversationId && canReply) void stopTyping(conversationId);
-  }
+  function notifyStoppedTyping() {}
 
   function enableAiMode(values: AiModeFormValues) {
     setAiMode({ state: "holding", skills: values.skills, context: values.context || undefined, enabledAt: new Date().toISOString() });
@@ -148,7 +127,7 @@ export function useConversationDetailPane(conversationId: string | null) {
     needsClaim,
     messages,
     isLoadingMessages,
-    typingCount: typingUserIds.size,
+    typingCount: 0,
     myMessageIds,
     sendMessage,
     isSending,

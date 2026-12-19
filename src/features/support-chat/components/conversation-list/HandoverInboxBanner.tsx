@@ -20,7 +20,7 @@ export function HandoverInboxBanner({
 }: {
   invitations: HandoverInvitation[];
   onAccept: (transferRequestId: string, conversationId: string) => void;
-  onReject: (transferRequestId: string) => void;
+  onReject: (transferRequestId: string, conversationId: string) => void;
   busyId: string | null;
 }) {
   if (invitations.length === 0) return null;
@@ -47,7 +47,7 @@ export function HandoverInboxBanner({
               <Check className="mr-1.5 size-3.5" />
               Accept
             </Button>
-            <Button size="sm" variant="outline" disabled={busyId === invitation.transferRequestId} onClick={() => onReject(invitation.transferRequestId)}>
+            <Button size="sm" variant="outline" disabled={busyId === invitation.transferRequestId} onClick={() => onReject(invitation.transferRequestId, invitation.conversationId)}>
               <X className="mr-1.5 size-3.5" />
               Reject
             </Button>

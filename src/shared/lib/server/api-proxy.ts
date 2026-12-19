@@ -33,6 +33,9 @@ export async function proxyToBackend(request: NextRequest): Promise<Response> {
     if (value !== null) headers.set(name, value);
   }
 
+  const sessionToken = request.cookies.get("AccessToken")?.value;
+  if (sessionToken && !headers.has("authorization")) headers.set("authorization", `Bearer ${sessionToken}`);
+
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
 
   let upstream: Response;

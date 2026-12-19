@@ -15,7 +15,7 @@ export const conversationKeys = {
   handovers: () => [...conversationKeys.all, "handovers"] as const,
 };
 
-/** Unassigned tab — real cursor-paginated `GET /conversation-queues/items` (Waiting items only). */
+/** Unassigned tab — queued support conversations, paged */
 export function useConversationQueueQuery() {
   return useInfiniteQuery({
     queryKey: conversationKeys.queue(),
@@ -72,7 +72,7 @@ export function useClaimConversationMutation() {
   const invalidate = useInvalidateConversations();
   const markOwned = useChatOwnershipStore((state) => state.markOwned);
   return useMutation({
-    mutationFn: (conversationId: string) => supportChatService.claimConversation(conversationId),
+    mutationFn: (conversationId: string) => supportChatService.acceptConversation(conversationId),
     onSuccess: (_data, conversationId) => {
       markOwned(conversationId);
       invalidate(conversationId);
@@ -83,7 +83,7 @@ export function useClaimConversationMutation() {
 export function useCloseConversationMutation() {
   const invalidate = useInvalidateConversations();
   return useMutation({
-    mutationFn: (conversationId: string) => supportChatService.closeConversation(conversationId),
+    mutationFn: (conversationId: string) => supportChatService.completeConversation(conversationId),
     onSuccess: (_data, conversationId) => invalidate(conversationId),
   });
 }
@@ -93,7 +93,7 @@ export function useAcceptHandoverMutation() {
   const markOwned = useChatOwnershipStore((state) => state.markOwned);
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (invitation: { transferRequestId: string; conversationId: string }) => supportChatService.acceptHandover(invitation.transferRequestId),
+    mutationFn: (invitation: { transferRequestId: string; conversationId: string }) => supportChatService.acceptHandover(invitation.conversationId, invitation.transferRequestId),
     onSuccess: (_data, invitation) => {
       markOwned(invitation.conversationId);
       invalidate(invitation.conversationId);
@@ -105,7 +105,7 @@ export function useAcceptHandoverMutation() {
 export function useRejectHandoverMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (transferRequestId: string) => supportChatService.rejectHandover(transferRequestId),
+    mutationFn: (invitation: { transferRequestId: string; conversationId: string }) => supportChatService.rejectHandover(invitation.conversationId, invitation.transferRequestId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: conversationKeys.handovers() }),
   });
 }

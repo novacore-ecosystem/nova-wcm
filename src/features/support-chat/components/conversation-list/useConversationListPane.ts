@@ -72,7 +72,7 @@ export function useConversationListPane(activeTab: ConversationListTab, searchQu
   const busyHandoverId = acceptMutation.isPending
     ? (acceptMutation.variables as { transferRequestId: string }).transferRequestId
     : rejectMutation.isPending
-      ? (rejectMutation.variables as string)
+      ? rejectMutation.variables.transferRequestId
       : null;
 
   return {
@@ -83,7 +83,7 @@ export function useConversationListPane(activeTab: ConversationListTab, searchQu
     items: filtered,
     handovers: handoversQuery.data ?? [],
     acceptHandover: (transferRequestId: string, conversationId: string) => acceptMutation.mutate({ transferRequestId, conversationId }),
-    rejectHandover: (transferRequestId: string) => rejectMutation.mutate(transferRequestId),
+    rejectHandover: (transferRequestId: string, conversationId: string) => rejectMutation.mutate({ transferRequestId, conversationId }),
     busyHandoverId,
     claimConversation: (conversationId: string) => claimMutation.mutate(conversationId),
     isClaiming: claimMutation.isPending,
