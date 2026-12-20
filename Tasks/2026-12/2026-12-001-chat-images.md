@@ -1,5 +1,5 @@
 # 2026-12-001 Send images in chat through the storage service
-- Status: open
+- Status: dropped
 - Created: 2026-12-19
 - Done: -
 - Commit: -
@@ -15,3 +15,4 @@ Check frontend-foundation for upload helpers first.
 
 ## Notes
 Message attachments are already mapped in the service layer, not rendered.
+- Dropped 2026-12-20: Moved to nova-cs (conversation queue).

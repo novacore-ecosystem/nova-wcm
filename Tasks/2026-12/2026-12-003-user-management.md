@@ -1,5 +1,5 @@
 # 2026-12-003 Simple user management module
-- Status: open
+- Status: dropped
 - Created: 2026-12-19
 - Done: -
 - Commit: -
@@ -15,3 +15,4 @@ Reuse the admin list and table components from frontend-nextjs.
 
 ## Notes
 -
+- Dropped 2026-12-20: Moved to nova-account (team members).

@@ -1,5 +1,5 @@
 # 2026-12-004 Real assigned tab and typing indicator
-- Status: open
+- Status: dropped
 - Created: 2026-12-19
 - Done: -
 - Commit: -
@@ -15,3 +15,4 @@ useOwnedConversationsQuery, chat hub.
 
 ## Notes
 Needs the current user's id (no /me endpoint yet) and a typing signal in the chat hub.
+- Dropped 2026-12-20: Moved to nova-cs (conversation queue).

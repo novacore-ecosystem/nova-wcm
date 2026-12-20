@@ -1,5 +1,5 @@
 # 2026-12-002 AI retention for chat
-- Status: open
+- Status: dropped
 - Created: 2026-12-19
 - Done: -
 - Commit: -
@@ -15,3 +15,4 @@ features/support-chat.
 
 ## Notes
 Scope not defined yet; ask before starting.
+- Dropped 2026-12-20: Moved to nova-cs (conversation queue).
