@@ -57,7 +57,14 @@ const accessControlGroup: NavigationGroup = {
  * `useSidebarPreferences`, so `id` here is a storage key: never rename one without expecting
  * existing users' persisted state for it to silently reset.
  */
-export const navigationConfig: NavigationConfig = [
+/**
+ * Support chat and access control moved to nova-cs and nova-account. Their routes stay
+ * reachable and the entries come back with NEXT_PUBLIC_WCM_LEGACY_NAV=true until the code is removed
+ */
+const showLegacyNav = process.env.NEXT_PUBLIC_WCM_LEGACY_NAV === "true";
+const legacyGroupIds = new Set(["support", accessControlGroup.id]);
+
+const allNavigation: NavigationConfig = [
   {
     id: "root",
     items: [{ id: "dashboard", label: "Dashboard", href: "/", icon: <LayoutDashboard className="h-4 w-4" /> }],
@@ -166,3 +173,7 @@ export const navigationConfig: NavigationConfig = [
     ],
   },
 ];
+
+export const navigationConfig: NavigationConfig = showLegacyNav
+  ? allNavigation
+  : allNavigation.filter(group => !legacyGroupIds.has(group.id));
