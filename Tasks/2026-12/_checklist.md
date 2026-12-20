@@ -9,3 +9,5 @@
 - [x] 2026-12-007 Trim to the content domain (2026-12-007-trim-to-content-domain.md)
 - [x] 2026-12-008 Site mode and Integrations page (mockup) (2026-12-008-embed-integrations.md)
 - [x] 2026-12-009 Read the app switcher from the tenant manifest (2026-12-009-app-switcher-manifest.md)
+- [ ] 2026-12-010 SSO: verify sign-in and token claims (2026-12-010-sso-verify.md)
+- [ ] 2026-12-011 Split render and logic into use<Name> hooks (2026-12-011-ui-logic-hooks.md)
