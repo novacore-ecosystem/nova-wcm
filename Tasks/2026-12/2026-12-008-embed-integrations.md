@@ -16,3 +16,6 @@ To check before coding.
 
 ## Notes
 -
+
+## Update 2026-12-20
+Add Integrations > Forms: a form builder mockup (fields: key, label, type, required; "reply required" switch; versioned on each save; embed snippet). nova-cs only processes submissions and reads the definition. Storage and public intake: support module in the chat service. A tenant without WCM gets a fixed default form (product decision to confirm).
