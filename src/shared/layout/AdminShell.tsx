@@ -20,7 +20,7 @@ import {
 import type { Locale } from "@novacore-ecosystem/frontend-foundation";
 
 import packageJson from "../../../package.json";
-import { navigationConfig } from "@/shared/layout/navigation";
+import { useVisibleNavigation } from "@/shared/layout/useVisibleNavigation";
 import { SUITE_APPS } from "@/shared/layout/suite-apps";
 import { useSidebarPreferences } from "@/shared/layout/useSidebarPreferences";
 import { NO_PERMISSIONS, useSessionStore } from "@/shared/stores/session.store";
@@ -65,10 +65,11 @@ function ShellSidebar({
   const { sidebarCollapsed } = useAdminLayout();
   const router = useRouter();
   const { t } = useAppTranslation();
+  const navigation = useVisibleNavigation();
 
   return (
     <AdminSidebar
-      groups={navigationConfig}
+      groups={navigation}
       activeHref={activeHref}
       permissions={permissions}
       collapsed={sidebarCollapsed}
@@ -132,6 +133,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const logoutMutation = useLogoutMutation();
   const commandPalette = useCommandPalette();
   const sidebarPreferences = useSidebarPreferences();
+  const navigation = useVisibleNavigation();
   const [aboutOpen, setAboutOpen] = useState(false);
 
   const userName = user?.name ?? "";
@@ -202,7 +204,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <CommandPalette
         open={commandPalette.open}
         onOpenChange={commandPalette.setOpen}
-        navigationGroups={navigationConfig}
+        navigationGroups={navigation}
         permissions={ownedPermissions}
         onNavigate={(item) => item.href && router.push(item.href)}
       />
