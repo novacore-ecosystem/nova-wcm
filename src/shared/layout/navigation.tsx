@@ -121,6 +121,14 @@ const allNavigation: NavigationConfig = [
     ],
   },
   {
+    id: "integrations",
+    title: "Integrations",
+    collapsible: true,
+    items: [
+      { id: "integrations-forms", label: "Forms", href: "/integrations/forms", permission: Permissions.Root, icon: <Share2 className="h-4 w-4" /> },
+    ],
+  },
+  {
     id: "ai",
     title: "AI",
     collapsible: true,
