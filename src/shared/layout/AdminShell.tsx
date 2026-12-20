@@ -9,6 +9,7 @@ import {
   AdminPage,
   AdminSidebar,
   AdminHeader,
+  ApplicationSwitcher,
   CommandPalette,
   LocaleSwitcher,
   UserProfile,
@@ -20,6 +21,7 @@ import type { Locale } from "@novacore-ecosystem/frontend-foundation";
 
 import packageJson from "../../../package.json";
 import { navigationConfig } from "@/shared/layout/navigation";
+import { SUITE_APPS } from "@/shared/layout/suite-apps";
 import { useSidebarPreferences } from "@/shared/layout/useSidebarPreferences";
 import { NO_PERMISSIONS, useSessionStore } from "@/shared/stores/session.store";
 import { useLogoutMutation } from "@/features/auth";
@@ -151,6 +153,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   const header = (
     <AdminHeader
+      applicationSwitcher={
+        <ApplicationSwitcher
+          applications={SUITE_APPS}
+          currentId="wcm"
+          onSelect={application => {
+            if (application.id !== "wcm")
+              window.open(application.href, "_blank", "noopener");
+          }}
+          label="NovaCore applications"
+        />
+      }
       localeSwitcher={<ShellLocaleSwitcher />}
       notifications={<NotificationBell />}
       actions={<ShellHelpButton onOpen={() => setAboutOpen(true)} />}
