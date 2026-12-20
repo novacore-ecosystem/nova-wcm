@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Star } from "lucide-react";
 import { cn } from "@novacore-ecosystem/frontend-next-shadcn";
+import { useAppTranslation } from "@/shared/i18n";
 
 /** A real interactive rating control — clickable stars with hover preview, not a bare number input. Keyboard-operable via native button focus + Enter/Space, arrow keys step the value. */
 export function StarRating({
@@ -16,6 +17,7 @@ export function StarRating({
   max?: number;
   disabled?: boolean;
 }) {
+  const { t } = useAppTranslation();
   const [hovered, setHovered] = useState<number | null>(null);
   const display = hovered ?? value ?? 0;
 
@@ -32,14 +34,14 @@ export function StarRating({
   }
 
   return (
-    <div role="radiogroup" aria-label="Rating" className="flex items-center gap-0.5" onKeyDown={handleKeyDown}>
+    <div role="radiogroup" aria-label={t("editor.rating", "Rating")} className="flex items-center gap-0.5" onKeyDown={handleKeyDown}>
       {Array.from({ length: max }, (_, index) => index + 1).map((star) => (
         <button
           key={star}
           type="button"
           role="radio"
           aria-checked={value === star}
-          aria-label={`${star} star${star > 1 ? "s" : ""}`}
+          aria-label={t("editor.stars", "{{count}} star(s)", { count: star })}
           disabled={disabled}
           onClick={() => onChange(value === star ? 0 : star)}
           onMouseEnter={() => setHovered(star)}

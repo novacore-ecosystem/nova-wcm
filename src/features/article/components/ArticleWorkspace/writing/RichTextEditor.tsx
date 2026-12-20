@@ -10,6 +10,7 @@ import { Code2, Eye } from "lucide-react";
 import { cn, Tabs, TabsContent, TabsList, TabsTrigger, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { EditorToolbar } from "@/features/article/components/ArticleWorkspace/writing/EditorToolbar";
+import { useAppTranslation } from "@/shared/i18n";
 
 export function RichTextEditor({
   value,
@@ -22,13 +23,14 @@ export function RichTextEditor({
   placeholder?: string;
   invalid?: boolean;
 }) {
+  const { t } = useAppTranslation();
   const [mode, setMode] = useState<"visual" | "code">("visual");
 
   const editor = useEditor({
     extensions: [
       StarterKit,
       Link.configure({ openOnClick: false, autolink: true }),
-      Placeholder.configure({ placeholder: placeholder ?? "Start writing…" }),
+      Placeholder.configure({ placeholder: placeholder ?? t("editor.startWriting", "Start writing…") }),
       Markdown.configure({ html: false, tightLists: true, linkify: true }),
     ],
     content: value,
@@ -53,11 +55,11 @@ export function RichTextEditor({
       <TabsList>
         <TabsTrigger value="visual">
           <Eye className="mr-1.5 size-3.5" />
-          Visual
+          {t("editor.visual", "Visual")}
         </TabsTrigger>
         <TabsTrigger value="code">
           <Code2 className="mr-1.5 size-3.5" />
-          Code
+          {t("editor.code", "Code")}
         </TabsTrigger>
       </TabsList>
 

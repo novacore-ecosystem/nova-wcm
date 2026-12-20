@@ -4,6 +4,7 @@ import { AlertCircle, BarChart3, Info, RefreshCcw, Sparkles } from "lucide-react
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, RelativeTime } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { ContentEvaluationState } from "@/features/article/ai/useContentEvaluation";
+import { useAppTranslation } from "@/shared/i18n";
 
 function ScoreBar({ label, score, maxScore }: { label: string; score: number; maxScore: number }) {
   const percent = Math.round((score / maxScore) * 100);
@@ -23,27 +24,28 @@ function ScoreBar({ label, score, maxScore }: { label: string; score: number; ma
 }
 
 export function ContentEvaluationCard({ state, onAnalyze, compact }: { state: ContentEvaluationState; onAnalyze: () => void; compact?: boolean }) {
+  const { t } = useAppTranslation();
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between gap-2 space-y-0">
         <CardTitle className="flex items-center gap-2 text-sm">
           <BarChart3 className="size-4 text-primary" />
-          Content evaluation
+          {t("editor.evaluation", "Content evaluation")}
         </CardTitle>
         {state.status === "ready" ? (
           <Button variant="ghost" size="sm" onClick={onAnalyze}>
             <RefreshCcw className="mr-1.5 size-3.5" />
-            Re-analyze
+            {t("editor.reanalyze", "Re-analyze")}
           </Button>
         ) : null}
       </CardHeader>
       <CardContent className="grid gap-3">
         {state.status === "empty" ? (
           <div className="flex flex-col items-start gap-2">
-            <p className="text-sm text-muted-foreground">Not analyzed yet. Run an analysis to get an SEO, readability, and structure score for this article.</p>
+            <p className="text-sm text-muted-foreground">{t("editor.notAnalyzed", "Not analyzed yet. Run an analysis to get an SEO, readability, and structure score for this article.")}</p>
             <Button size="sm" variant="outline" onClick={onAnalyze}>
               <Sparkles className="mr-1.5 size-3.5" />
-              Analyze
+              {t("editor.analyze", "Analyze")}
             </Button>
           </div>
         ) : null}
