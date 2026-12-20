@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import {
   Badge,
@@ -10,77 +9,25 @@ import {
   PageHeader,
 } from "@novacore-ecosystem/frontend-next-shadcn";
 
-import { useAppTranslation } from "@/shared/i18n";
-import { listForms, saveForm } from "@/services/integrations/forms.mock";
-import type {
-  FormDefinition,
-  FormField,
-  FormFieldType,
-} from "@/services/integrations/forms.types";
+import type { FormFieldType } from "@/services/integrations/forms.types";
+import { useFormsPage } from "./useFormsPage";
 
 const TYPES: FormFieldType[] = ["text", "email", "phone", "textarea"];
 
 export function FormsPage() {
-  const { t } = useAppTranslation();
-  const [forms, setForms] = useState<FormDefinition[]>([]);
-  const [draft, setDraft] = useState<FormDefinition | null>(null);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    void listForms().then(list => {
-      setForms(list);
-      setDraft(list[0] ?? null);
-    });
-  }, []);
-
-  const patchField = (index: number, patch: Partial<FormField>) => {
-    if (!draft) return;
-
-    const fields = draft.fields.map((f, i) => (i === index ? { ...f, ...patch } : f));
-    setDraft({ ...draft, fields });
-  };
-
-  const addField = () => {
-    if (!draft) return;
-
-    const key = `field${draft.fields.length + 1}`;
-    setDraft({
-      ...draft,
-      fields: [...draft.fields, { key, label: "", type: "text", required: false }],
-    });
-  };
-
-  const addForm = () => {
-    setDraft({
-      id: `form-${Date.now().toString(36)}`,
-      name: "",
-      version: 0,
-      replyRequired: true,
-      updatedAt: "",
-      fields: [{ key: "email", label: "Email", type: "email", required: true }],
-    });
-  };
-
-  const submit = async () => {
-    if (!draft) return;
-
-    setError("");
-    setMessage("");
-    try {
-      const saved = await saveForm(draft);
-      const list = await listForms();
-      setForms(list);
-      setDraft(saved);
-      setMessage(t("forms.saved", `Đã lưu, phiên bản ${saved.version}`));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Không lưu được");
-    }
-  };
-
-  const snippet = draft
-    ? `<div data-nova-form="${draft.id}" data-version="${draft.version}"></div>\n<script src="https://cdn.novacore.example/forms.js" async></script>`
-    : "";
+  const {
+    t,
+    forms,
+    draft,
+    setDraft,
+    error,
+    message,
+    patchField,
+    addField,
+    addForm,
+    submit,
+    snippet,
+  } = useFormsPage();
 
   return (
     <PageContainer>
@@ -89,7 +36,8 @@ export function FormsPage() {
           title={t("forms.title", "Biểu mẫu liên hệ")}
           description={t(
             "forms.description",
-            "Thiết kế form nhúng vào website. Bài nộp được xử lý trong Nova CS.")}
+            "Thiết kế form nhúng vào website. Bài nộp được xử lý trong Nova CS.",
+          )}
           actions={
             <Button variant="outline" onClick={addForm}>
               <Plus className="size-4" /> {t("forms.new", "Form mới")}
@@ -102,7 +50,7 @@ export function FormsPage() {
 
         <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
           <ul className="space-y-1.5">
-            {forms.map(f => (
+            {forms.map((f) => (
               <li key={f.id}>
                 <button
                   type="button"
@@ -121,13 +69,16 @@ export function FormsPage() {
             <div className="space-y-4 text-sm">
               <label className="block space-y-1">
                 <span className="font-medium">{t("forms.name", "Tên form")}</span>
-                <Input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} />
+                <Input
+                  value={draft.name}
+                  onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                />
               </label>
               <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={draft.replyRequired}
-                  onChange={e => setDraft({ ...draft, replyRequired: e.target.checked })}
+                  onChange={(e) => setDraft({ ...draft, replyRequired: e.target.checked })}
                 />
                 {t("forms.replyRequired", "Cần phản hồi khách (bỏ chọn nếu chỉ để ghi nhận)")}
               </label>
@@ -140,30 +91,32 @@ export function FormsPage() {
                       aria-label="key"
                       className="w-32"
                       value={f.key}
-                      onChange={e => patchField(i, { key: e.target.value })}
+                      onChange={(e) => patchField(i, { key: e.target.value })}
                     />
                     <Input
                       aria-label="label"
                       className="w-48"
                       placeholder={t("forms.label", "Nhãn hiển thị")}
                       value={f.label}
-                      onChange={e => patchField(i, { label: e.target.value })}
+                      onChange={(e) => patchField(i, { label: e.target.value })}
                     />
                     <select
                       aria-label="type"
                       className="h-9 rounded-md border border-input bg-background px-2"
                       value={f.type}
-                      onChange={e => patchField(i, { type: e.target.value as FormFieldType })}
+                      onChange={(e) => patchField(i, { type: e.target.value as FormFieldType })}
                     >
-                      {TYPES.map(type => (
-                        <option key={type} value={type}>{type}</option>
+                      {TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
                       ))}
                     </select>
                     <label className="flex items-center gap-1">
                       <input
                         type="checkbox"
                         checked={f.required}
-                        onChange={e => patchField(i, { required: e.target.checked })}
+                        onChange={(e) => patchField(i, { required: e.target.checked })}
                       />
                       {t("forms.required", "Bắt buộc")}
                     </label>
@@ -172,7 +125,8 @@ export function FormsPage() {
                       size="icon"
                       aria-label="remove"
                       onClick={() =>
-                        setDraft({ ...draft, fields: draft.fields.filter((_, j) => j !== i) })}
+                        setDraft({ ...draft, fields: draft.fields.filter((_, j) => j !== i) })
+                      }
                     >
                       <Trash2 className="size-4" />
                     </Button>
@@ -194,7 +148,8 @@ export function FormsPage() {
                   <p className="text-xs text-muted-foreground">
                     {t(
                       "forms.originsHint",
-                      "Website được phép nhúng quản lý trong Nova Account, mục Developer.")}
+                      "Website được phép nhúng quản lý trong Nova Account, mục Developer.",
+                    )}
                   </p>
                 </div>
               ) : null}
