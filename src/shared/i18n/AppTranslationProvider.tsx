@@ -6,6 +6,7 @@ import { createTranslator, TRANSLATION_RESOURCES, type Locale, type Translator }
 import { useLocaleStore } from "@/shared/stores/locale.store";
 import { APP_DICTIONARY } from "@/shared/i18n/dictionary";
 import { EDITOR_DICTIONARY } from "@/shared/i18n/editor.dictionary";
+import { VALIDATION_DICTIONARY } from "@/shared/i18n/validation";
 
 export interface AppTranslate {
   (key: string, fallback?: string, values?: Record<string, string | number>): string;
@@ -23,7 +24,7 @@ export function AppTranslationProvider({ children }: { children: ReactNode }) {
 
   const translate = useMemo<AppTranslate>(() => {
     const base: Translator = createTranslator(
-      { layers: [APP_DICTIONARY, EDITOR_DICTIONARY, TRANSLATION_RESOURCES] },
+      { layers: [APP_DICTIONARY, EDITOR_DICTIONARY, VALIDATION_DICTIONARY, TRANSLATION_RESOURCES] },
       { locale: locale as Locale, onMissingKey: "key" },
     );
 
