@@ -20,4 +20,4 @@ There are no build, lint, or test commands yet since no `package.json` or source
 Sibling frontend projects referenced in this environment (separate repos/packages, not part of this repo):
 - `frontend/common/frontend-foundation` — shared authorization/permissions and i18n resources (`en`, `vi`, `zh-CN`)
 - `frontend/nova-console` — a related admin console app (e.g. `(admin)/security` routes)
-- Render and logic are separate files: a component with logic has a sibling `use<Name>.ts` hook (state, effects, queries, handlers) and only destructures it; split big hooks into small single-purpose hooks.
+- UI structure and render/logic split follow the global frontend rules (CLAUDE.md "Frontend structure"): a folder per component with `<Name>.tsx`, `use<Name>.ts` and `index.ts`; children in `components/`, shared in `shared/components/`; API access only through the hook.
