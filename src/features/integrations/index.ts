@@ -1,2 +1,2 @@
-export { FormsPage } from "@/features/integrations/components/FormsPage";
-export { EmbedPage } from "@/features/integrations/components/EmbedPage";
+export { FormsPage } from "./components/forms-page";
+export { EmbedPage } from "./components/embed-page";

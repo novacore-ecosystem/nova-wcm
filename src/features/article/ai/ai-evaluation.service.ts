@@ -1,4 +1,4 @@
-import { AiEvaluationNotConfiguredError, type ContentEvaluationService } from "@/features/article/ai/ai-evaluation.types";
+import { AiEvaluationNotConfiguredError, type ContentEvaluationService } from "./ai-evaluation.types";
 
 /**
  * Placeholder adapter, same honesty standard as `ai-content.service.ts` — real scoring

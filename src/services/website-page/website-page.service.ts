@@ -1,7 +1,7 @@
 import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
-import type { WebsitePage, WebsitePageStatus } from "@/services/website-page/website-page.types";
+import type { WebsitePage, WebsitePageStatus } from "./website-page.types";
 
 /** Realistic page set for a small Vietnamese furniture/home-goods business site (see docs/plan.md — landing/business admin, not a page builder). */
 const seed: WebsitePage[] = [

@@ -1,1 +1,1 @@
-export { WebsiteNavigationPage } from "@/features/website-navigation/components/WebsiteNavigationPage";
+export { WebsiteNavigationPage } from "./components/website-navigation-page";

@@ -2,7 +2,7 @@ import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import type { AiContextGroup, PersonalAiContext } from "@/services/ai-context/ai-context.types";
+import type { AiContextGroup, PersonalAiContext } from "./ai-context.types";
 
 const seed: AiContextGroup[] = [
   {

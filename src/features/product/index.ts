@@ -6,6 +6,6 @@ export {
   useProductQuery,
   useProductsQuery,
   useUpdateProductMutation,
-} from "@/features/product/api/product.queries";
-export { ProductListPage } from "@/features/product/components/ProductListPage";
-export { ProductForm } from "@/features/product/components/ProductForm";
+} from "./api/product.queries";
+export { ProductListPage } from "./components/product-list-page";
+export { ProductForm } from "./components/product-form";

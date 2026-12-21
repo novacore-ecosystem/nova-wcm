@@ -1,5 +1,5 @@
-export { contentService } from "@/services/content/content.service";
-export { contentTypeService } from "@/services/content/content-type.service";
+export { contentService } from "./content.service";
+export { contentTypeService } from "./content-type.service";
 export type {
   ContentDetail,
   ContentStatus,
@@ -26,5 +26,5 @@ export type {
   TranslateContentVersionResult,
   UpdateContentDraftInput,
   UpdateContentDraftResult,
-} from "@/services/content/content.types";
-export { EMPTY_EDITORJS_DOCUMENT } from "@/services/content/content.types";
+} from "./content.types";
+export { EMPTY_EDITORJS_DOCUMENT } from "./content.types";

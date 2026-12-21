@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
-import { tagService } from "@/features/tag/api/tag.service";
+import { tagService } from "./tag.service";
 import type { TagFormValues } from "@/features/tag/tag.schema";
 
 export const tagKeys = {

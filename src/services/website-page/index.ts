@@ -1,4 +1,4 @@
-export type { WebsitePage, WebsitePageStatus } from "@/services/website-page/website-page.types";
+export type { WebsitePage, WebsitePageStatus } from "./website-page.types";
 export {
   listWebsitePages,
   getWebsitePage,
@@ -7,4 +7,4 @@ export {
   removeWebsitePage,
   setWebsitePageStatus,
   type WebsitePageInput,
-} from "@/services/website-page/website-page.service";
+} from "./website-page.service";

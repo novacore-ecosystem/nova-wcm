@@ -1,5 +1,5 @@
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
-import type { Product } from "@/services/product/types";
+import type { Product } from "./types";
 
 function coverImage(name: string): string {
   return `https://placehold.co/600x400?text=${encodeURIComponent(name)}`;

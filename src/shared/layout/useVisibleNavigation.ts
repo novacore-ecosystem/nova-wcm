@@ -8,7 +8,7 @@ import {
   subscribeSiteMode,
 } from "@/services/integrations/site-mode";
 import { useAppTranslation } from "@/shared/i18n";
-import { navigationConfig } from "@/shared/layout/navigation";
+import { navigationConfig } from "./navigation";
 
 type NavItem = NavigationGroup["items"][number];
 

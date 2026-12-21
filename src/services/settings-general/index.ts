@@ -1,2 +1,2 @@
-export type { GeneralSettings } from "@/services/settings-general/settings-general.types";
-export { getGeneralSettings, updateGeneralSettings } from "@/services/settings-general/settings-general.service";
+export type { GeneralSettings } from "./settings-general.types";
+export { getGeneralSettings, updateGeneralSettings } from "./settings-general.service";

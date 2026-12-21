@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
-import { authService } from "@/features/auth/api/auth.service";
+import { authService } from "./auth.service";
 import { useSessionStore } from "@/shared/stores/session.store";
 import type { LoginFormValues } from "@/features/auth/auth.schema";
 

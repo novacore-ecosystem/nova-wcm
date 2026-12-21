@@ -1,1 +1,1 @@
-export { MediaLibraryPage } from "@/features/media/components/MediaLibraryPage";
+export { MediaLibraryPage } from "./components/media-library-page";

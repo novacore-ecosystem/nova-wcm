@@ -1,2 +1,2 @@
-export type { WebsiteSeoSettings } from "@/services/website-seo/website-seo.types";
-export { getWebsiteSeoSettings, updateWebsiteSeoSettings } from "@/services/website-seo/website-seo.service";
+export type { WebsiteSeoSettings } from "./website-seo.types";
+export { getWebsiteSeoSettings, updateWebsiteSeoSettings } from "./website-seo.service";

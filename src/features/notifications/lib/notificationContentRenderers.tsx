@@ -1,6 +1,6 @@
 import { Badge } from "@novacore-ecosystem/frontend-next-shadcn";
 import type { NotificationRenderRegistry } from "@novacore-ecosystem/frontend-next-shadcn";
-import type { WcmNotificationItem } from "@/features/notifications/lib/toNotificationItem";
+import type { WcmNotificationItem } from "./toNotificationItem";
 
 /**
  * Illustrates branching further on `type` within one `category` (e.g. distinguishing an order

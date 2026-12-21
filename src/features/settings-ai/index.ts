@@ -1,1 +1,1 @@
-export { SettingsAiPage } from "@/features/settings-ai/components/SettingsAiPage";
+export { SettingsAiPage } from "./components/settings-ai-page";

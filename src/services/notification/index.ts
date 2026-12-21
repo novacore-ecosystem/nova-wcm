@@ -1,3 +1,3 @@
-export { mapNotification, type RawNotificationDto } from "@/services/notification/notification.mappers";
-export type { NotificationEvent, NotificationPriority, NotificationStatus, UserNotificationDetail, UserNotificationSummary } from "@/services/notification/notification.types";
-export { notificationService, type CursorPaginatedResult } from "@/services/notification/notification.service";
+export { mapNotification, type RawNotificationDto } from "./notification.mappers";
+export type { NotificationEvent, NotificationPriority, NotificationStatus, UserNotificationDetail, UserNotificationSummary } from "./notification.types";
+export { notificationService, type CursorPaginatedResult } from "./notification.service";

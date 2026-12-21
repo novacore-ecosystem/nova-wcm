@@ -1,5 +1,5 @@
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
-import type { ArticleCategory } from "@/services/article-category/types";
+import type { ArticleCategory } from "./types";
 
 const SEED: ArticleCategory[] = [
   {

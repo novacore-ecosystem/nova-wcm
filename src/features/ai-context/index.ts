@@ -1,1 +1,1 @@
-export { AiContextPage } from "@/features/ai-context/components/AiContextPage";
+export { AiContextPage } from "./components/ai-context-page";

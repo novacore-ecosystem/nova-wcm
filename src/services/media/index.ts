@@ -1,4 +1,4 @@
-export type { MediaAsset, MediaKind, MediaTypeMetadata } from "@/services/media/media.types";
+export type { MediaAsset, MediaKind, MediaTypeMetadata } from "./media.types";
 export {
   listMediaAssets,
   getMediaAsset,
@@ -6,5 +6,5 @@ export {
   updateMediaAsset,
   removeMediaAsset,
   type CreateMediaAssetInput,
-} from "@/services/media/media.service";
-export { mediaDownloadService, type MediaDownloadResult } from "@/services/media/media-download.service";
+} from "./media.service";
+export { mediaDownloadService, type MediaDownloadResult } from "./media-download.service";

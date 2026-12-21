@@ -1,4 +1,4 @@
-import type { FormDefinition } from "@/services/integrations/forms.types";
+import type { FormDefinition } from "./forms.types";
 
 /**
  * Mock of the form definition API. The support module of the chat service will

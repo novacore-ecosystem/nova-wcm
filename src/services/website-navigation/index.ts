@@ -2,8 +2,8 @@ export type {
   WebsiteNavigationItem,
   WebsiteNavigationMenu,
   WebsiteNavigationMenuId,
-} from "@/services/website-navigation/website-navigation.types";
+} from "./website-navigation.types";
 export {
   getWebsiteNavigationMenu,
   updateWebsiteNavigationMenu,
-} from "@/services/website-navigation/website-navigation.service";
+} from "./website-navigation.service";

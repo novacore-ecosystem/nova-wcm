@@ -1,5 +1,5 @@
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import type { AiTenantSettings } from "@/services/settings-ai/settings-ai.types";
+import type { AiTenantSettings } from "./settings-ai.types";
 
 let state: AiTenantSettings = {
   mode: "managed",

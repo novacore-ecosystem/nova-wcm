@@ -10,7 +10,7 @@ import type {
   MessageSenderType,
   MessageType,
   QueueConversationItem,
-} from "@/services/support-chat/support-chat.types";
+} from "./support-chat.types";
 
 /** The service writes enums as their names ("Open"); a numeric value is tolerated and falls back */
 function lowerFirst<T extends string>(raw: string | number | null | undefined, fallback: T): T {

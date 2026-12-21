@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { contentEvaluationService } from "@/features/article/ai/ai-evaluation.service";
-import type { ContentEvaluationResult } from "@/features/article/ai/ai-evaluation.types";
+import { contentEvaluationService } from "./ai-evaluation.service";
+import type { ContentEvaluationResult } from "./ai-evaluation.types";
 
 export type ContentEvaluationState =
   | { status: "empty" }

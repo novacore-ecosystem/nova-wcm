@@ -1,1 +1,1 @@
-export { ChatWorkspace } from "@/features/support-chat/components/ChatWorkspace";
+export { ChatWorkspace } from "./components/chat-workspace";

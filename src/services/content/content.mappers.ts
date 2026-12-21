@@ -10,8 +10,8 @@ import type {
   EditorJsDocument,
   LandingContentItem,
   PublishedContent,
-} from "@/services/content/content.types";
-import { EMPTY_EDITORJS_DOCUMENT } from "@/services/content/content.types";
+} from "./content.types";
+import { EMPTY_EDITORJS_DOCUMENT } from "./content.types";
 
 /**
  * Content.API returns Content.Domain's enums as their raw numeric ordinal — confirmed by reading

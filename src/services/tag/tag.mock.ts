@@ -1,5 +1,5 @@
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
-import type { Tag } from "@/services/tag/types";
+import type { Tag } from "./types";
 
 const SEED: Tag[] = [
   { id: "tag-noi-that-go", name: "Nội thất gỗ", slug: "noi-that-go", articleCount: 7 },

@@ -1,14 +1,14 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/notification/_base";
+import { BASE_PATH } from "./_base";
 import {
   mapUserNotificationDetail,
   mapUserNotificationSummary,
   type RawGetUserNotificationResponse,
   type RawUserNotificationSummaryResponse,
-} from "@/services/notification/notification.mappers";
-import type { UserNotificationDetail, UserNotificationSummary } from "@/services/notification/notification.types";
+} from "./notification.mappers";
+import type { UserNotificationDetail, UserNotificationSummary } from "./notification.types";
 
 /** Wire shape of `CursorPaginatedResult<T>` — same duplicated-per-module convention as `services/support-chat/support-chat.service.ts` and `services/content`. */
 export interface CursorPaginatedResult<T> {

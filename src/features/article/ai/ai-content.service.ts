@@ -1,4 +1,4 @@
-import { AiServiceNotConfiguredError, type AiContentActionRequest, type AiContentActionResult, type AiContentService } from "@/features/article/ai/ai-content.types";
+import { AiServiceNotConfiguredError, type AiContentActionRequest, type AiContentActionResult, type AiContentService } from "./ai-content.types";
 
 /**
  * Placeholder adapter: no NovaCore AI Service exists yet for any tenant, so this always reports

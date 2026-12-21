@@ -1,2 +1,2 @@
-export { ArticleListPage } from "@/features/article/components/ArticleListPage";
-export { ArticleWorkspace } from "@/features/article/components/ArticleWorkspace";
+export { ArticleListPage } from "./components/article-list-page";
+export { ArticleWorkspace } from "./components/article-workspace";

@@ -7,6 +7,6 @@ export {
   useProductCategoriesQuery,
   useProductCategoryQuery,
   useUpdateProductCategoryMutation,
-} from "@/features/product-category/api/product-category.queries";
-export { ProductCategoryListPage } from "@/features/product-category/components/ProductCategoryListPage";
-export { ProductCategoryForm } from "@/features/product-category/components/ProductCategoryForm";
+} from "./api/product-category.queries";
+export { ProductCategoryListPage } from "./components/product-category-list-page";
+export { ProductCategoryForm } from "./components/product-category-form";

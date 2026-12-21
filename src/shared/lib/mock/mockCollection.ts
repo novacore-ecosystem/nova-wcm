@@ -6,7 +6,7 @@ import {
   type PaginatedResult,
 } from "@novacore-ecosystem/frontend-foundation";
 
-import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
+import { simulateLatency } from "./simulateLatency";
 
 export class MockNotFoundError extends Error {
   constructor(entity: string, id: string) {

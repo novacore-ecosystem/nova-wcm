@@ -1,2 +1,2 @@
-export { ArticleCategoryListPage } from "@/features/article-category/components/ArticleCategoryListPage";
-export { ArticleCategoryForm } from "@/features/article-category/components/ArticleCategoryForm";
+export { ArticleCategoryListPage } from "./components/article-category-list-page";
+export { ArticleCategoryForm } from "./components/article-category-form";

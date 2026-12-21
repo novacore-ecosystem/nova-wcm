@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { aiContentService } from "@/features/article/ai/ai-content.service";
-import type { AiContentActionType } from "@/features/article/ai/ai-content.types";
+import { aiContentService } from "./ai-content.service";
+import type { AiContentActionType } from "./ai-content.types";
 
 export type AiWritingAssistantState =
   | { status: "idle" }

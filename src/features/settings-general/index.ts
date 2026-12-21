@@ -1,1 +1,1 @@
-export { SettingsGeneralPage } from "@/features/settings-general/components/SettingsGeneralPage";
+export { SettingsGeneralPage } from "./components/settings-general-page";

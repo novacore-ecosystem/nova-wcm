@@ -1,5 +1,5 @@
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import type { GeneralSettings } from "@/services/settings-general/settings-general.types";
+import type { GeneralSettings } from "./settings-general.types";
 
 let state: GeneralSettings = {
   siteName: "Nova Home",

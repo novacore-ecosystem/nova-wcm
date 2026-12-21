@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
-import { articleCategoryService } from "@/features/article-category/api/article-category.service";
+import { articleCategoryService } from "./article-category.service";
 import type { ArticleCategoryFormValues } from "@/features/article-category/article-category.schema";
 
 export const articleCategoryKeys = {

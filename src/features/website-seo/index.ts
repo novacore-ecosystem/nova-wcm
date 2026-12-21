@@ -1,1 +1,1 @@
-export { WebsiteSeoPage } from "@/features/website-seo/components/WebsiteSeoPage";
+export { WebsiteSeoPage } from "./components/website-seo-page";

@@ -1,3 +1,3 @@
-export { login, type LoginRequestDto } from "@/services/auth/login";
-export { logout } from "@/services/auth/logout";
-export { getCurrentUser, type CurrentUser } from "@/services/auth/getCurrentUser.dev-adapter";
+export { login, type LoginRequestDto } from "./login";
+export { logout } from "./logout";
+export { getCurrentUser, type CurrentUser } from "./getCurrentUser.dev-adapter";

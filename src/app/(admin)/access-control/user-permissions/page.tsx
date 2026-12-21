@@ -3,7 +3,7 @@
 import { AccessControlPermissions, PermissionBoundary, UserPermissionAssignment } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { wcmPermissionDefinitions, wcmSubjectSearchProvider } from "@/features/access-control";
-import { UserPermissionsFilters } from "@/features/access-control/components/UserPermissionsFilters";
+import { UserPermissionsFilters } from "@/features/access-control/components/user-permissions-filters";
 
 export default function Page() {
   return (

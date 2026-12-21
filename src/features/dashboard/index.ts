@@ -1,1 +1,1 @@
-export { DashboardPage } from "@/features/dashboard/components/DashboardPage";
+export { DashboardPage } from "./components/dashboard-page";

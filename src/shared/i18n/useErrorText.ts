@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import { HttpError, translateError, type Translator } from "@novacore-ecosystem/frontend-foundation";
 
-import { useAppTranslation } from "@/shared/i18n/useAppTranslation";
+import { useAppTranslation } from "./useAppTranslation";
 
 /**
  * The one way a mutation/query error becomes user-facing text: backend `messageCode`s resolve through

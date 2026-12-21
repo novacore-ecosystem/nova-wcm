@@ -1,0 +1,1 @@
+export { SettingsSocialPage } from "./SettingsSocialPage";

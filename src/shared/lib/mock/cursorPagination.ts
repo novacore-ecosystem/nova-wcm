@@ -1,4 +1,4 @@
-import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
+import { simulateLatency } from "./simulateLatency";
 
 /** The shape a real cursor-paginated endpoint should return — `nextCursor` is opaque from the caller's point of view, never assumed to be a page number. */
 export interface CursorPage<T> {

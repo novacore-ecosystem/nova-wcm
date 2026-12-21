@@ -1,1 +1,1 @@
-export { ContentIdeationPage } from "@/features/ai-ideation/components/ContentIdeationPage";
+export { ContentIdeationPage } from "./components/content-ideation-page";

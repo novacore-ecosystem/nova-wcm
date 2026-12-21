@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
-import { productService } from "@/features/product/api/product.service";
+import { productService } from "./product.service";
 import type { ProductFormValues } from "@/features/product/product.schema";
 
 export const productKeys = {

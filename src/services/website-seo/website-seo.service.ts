@@ -1,5 +1,5 @@
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import type { WebsiteSeoSettings } from "@/services/website-seo/website-seo.types";
+import type { WebsiteSeoSettings } from "./website-seo.types";
 
 let state: WebsiteSeoSettings = {
   defaultMetaTitle: "Nova Home — Nội thất gỗ tự nhiên cho gia đình Việt",

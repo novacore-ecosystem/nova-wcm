@@ -1,2 +1,2 @@
-export type { Article, ArticleStatus } from "@/services/article/types";
-export { articleCollection } from "@/services/article/article.mock";
+export type { Article, ArticleStatus } from "./types";
+export { articleCollection } from "./article.mock";

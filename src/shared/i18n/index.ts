@@ -1,4 +1,4 @@
-export { AppTranslationProvider } from "@/shared/i18n/AppTranslationProvider";
-export { useAppTranslation } from "@/shared/i18n/useAppTranslation";
-export { useLocale, type LocaleOption } from "@/shared/i18n/useLocale";
-export { useErrorText } from "@/shared/i18n/useErrorText";
+export { AppTranslationProvider } from "./app-translation-provider";
+export { useAppTranslation } from "./useAppTranslation";
+export { useLocale, type LocaleOption } from "./useLocale";
+export { useErrorText } from "./useErrorText";

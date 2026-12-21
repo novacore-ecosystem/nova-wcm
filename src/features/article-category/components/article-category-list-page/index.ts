@@ -1,0 +1,1 @@
+export { ArticleCategoryListPage } from "./ArticleCategoryListPage";

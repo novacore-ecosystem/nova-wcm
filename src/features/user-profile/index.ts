@@ -1,1 +1,1 @@
-export { userProfileService } from "@/features/user-profile/api/user-profile.service";
+export { userProfileService } from "./api/user-profile.service";

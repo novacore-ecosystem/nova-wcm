@@ -1,5 +1,5 @@
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import type { SocialLinksSettings } from "@/services/settings-social/settings-social.types";
+import type { SocialLinksSettings } from "./settings-social.types";
 
 let state: SocialLinksSettings = {
   facebookUrl: "https://facebook.com/novahome.vn",

@@ -1,2 +1,2 @@
-export type { Product } from "@/services/product/types";
-export { productCollection } from "@/services/product/product.mock";
+export type { Product } from "./types";
+export { productCollection } from "./product.mock";

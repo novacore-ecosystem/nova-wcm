@@ -1,5 +1,5 @@
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import type { WebsiteNavigationMenu, WebsiteNavigationMenuId } from "@/services/website-navigation/website-navigation.types";
+import type { WebsiteNavigationMenu, WebsiteNavigationMenuId } from "./website-navigation.types";
 
 /** Two fixed named menus (no create/delete-menu flow — matches docs/plan.md's "not a page builder" scope). */
 let state: Record<WebsiteNavigationMenuId, WebsiteNavigationMenu> = {

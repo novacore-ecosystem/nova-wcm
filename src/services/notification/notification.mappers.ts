@@ -1,4 +1,4 @@
-import type { NotificationEvent, NotificationPriority, NotificationStatus, UserNotificationDetail, UserNotificationSummary } from "@/services/notification/notification.types";
+import type { NotificationEvent, NotificationPriority, NotificationStatus, UserNotificationDetail, UserNotificationSummary } from "./notification.types";
 
 /**
  * Notification.API returns Notification.Domain's enums as their raw numeric ordinal (no

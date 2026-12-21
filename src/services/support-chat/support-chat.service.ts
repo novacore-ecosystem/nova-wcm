@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/support-chat/_base";
+import { BASE_PATH } from "./_base";
 import {
   mapConversationDetail,
   mapHandoverInvitation,
@@ -11,14 +11,14 @@ import {
   type RawConversationSummaryDto,
   type RawSupportRecordDto,
   type RawTransferDto,
-} from "@/services/support-chat/support-chat.mappers";
+} from "./support-chat.mappers";
 import type {
   ConversationDetail,
   ConversationMessage,
   ConversationReasonSuggestion,
   HandoverInvitation,
   QueueConversationItem,
-} from "@/services/support-chat/support-chat.types";
+} from "./support-chat.types";
 
 /** Page of a list; `nextCursor` is the next page number as text */
 export interface CursorPaginatedResult<T> {

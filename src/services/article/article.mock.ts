@@ -1,5 +1,5 @@
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
-import type { Article } from "@/services/article/types";
+import type { Article } from "./types";
 
 function cover(seed: string) {
   return `https://picsum.photos/seed/${seed}/960/540`;

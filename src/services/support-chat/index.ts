@@ -1,4 +1,4 @@
-export { supportChatService, type CursorPaginatedResult } from "@/services/support-chat/support-chat.service";
+export { supportChatService, type CursorPaginatedResult } from "./support-chat.service";
 export type {
   AiConversationState,
   AiModeConfig,
@@ -15,4 +15,4 @@ export type {
   MessageSenderType,
   MessageType,
   QueueConversationItem,
-} from "@/services/support-chat/support-chat.types";
+} from "./support-chat.types";

@@ -1,1 +1,1 @@
-export { SettingsSocialPage } from "@/features/settings-social/components/SettingsSocialPage";
+export { SettingsSocialPage } from "./components/settings-social-page";

@@ -1,7 +1,7 @@
-export { aiIdeationService } from "@/services/ai-ideation/ai-ideation.service";
+export { aiIdeationService } from "./ai-ideation.service";
 export {
   AiIdeationNotConfiguredError,
   type AiIdeationService,
   type ContentBrief,
   type ContentIdea,
-} from "@/services/ai-ideation/ai-ideation.types";
+} from "./ai-ideation.types";

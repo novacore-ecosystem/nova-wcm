@@ -1,5 +1,5 @@
 import { simulateLatency } from "@/shared/lib/mock/simulateLatency";
-import { getMediaAsset } from "@/services/media/media.service";
+import { getMediaAsset } from "./media.service";
 
 export interface MediaDownloadResult {
   url: string;

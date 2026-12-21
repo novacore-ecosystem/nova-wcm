@@ -1,1 +1,1 @@
-export { TagListPage } from "@/features/tag/components/TagListPage";
+export { TagListPage } from "./components/tag-list-page";

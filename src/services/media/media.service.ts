@@ -2,7 +2,7 @@ import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { createMockCollection } from "@/shared/lib/mock/mockCollection";
 import { useSessionStore } from "@/shared/stores/session.store";
-import type { MediaAsset } from "@/services/media/media.types";
+import type { MediaAsset } from "./media.types";
 
 /**
  * Seed content mirrors a small Vietnamese furniture/home-goods business (see docs/plan.md's

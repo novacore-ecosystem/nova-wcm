@@ -1,2 +1,2 @@
-export { WebsitePageListPage } from "@/features/website-page/components/WebsitePageListPage";
-export { WebsitePageFormPage } from "@/features/website-page/components/WebsitePageFormPage";
+export { WebsitePageListPage } from "./components/website-page-list-page";
+export { WebsitePageFormPage } from "./components/website-page-form-page";

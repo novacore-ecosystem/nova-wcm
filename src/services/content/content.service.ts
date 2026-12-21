@@ -1,7 +1,7 @@
 import type { ApiResponse, CriteriaRequest, CursorPaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/content/_base";
+import { BASE_PATH } from "./_base";
 import {
   mapContentDetail,
   mapContentSummary,
@@ -14,7 +14,7 @@ import {
   type RawContentVersionDetail,
   type RawLandingContentItem,
   type RawPublishedContent,
-} from "@/services/content/content.mappers";
+} from "./content.mappers";
 import type {
   ContentDetail,
   ContentSummary,
@@ -33,7 +33,7 @@ import type {
   TranslateContentVersionResult,
   UpdateContentDraftInput,
   UpdateContentDraftResult,
-} from "@/services/content/content.types";
+} from "./content.types";
 
 /**
  * Real Content Service adapter (`core-backend/src/Services/Content`) — built against a direct

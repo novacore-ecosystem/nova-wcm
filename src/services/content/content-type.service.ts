@@ -1,9 +1,9 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/content/_base";
-import { contentService } from "@/services/content/content.service";
-import type { ContentTypeOption } from "@/services/content/content.types";
+import { BASE_PATH } from "./_base";
+import { contentService } from "./content.service";
+import type { ContentTypeOption } from "./content.types";
 
 /**
  * Content Service has **no GET/list endpoint for content types** — only `POST /content-types` to

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@novacore-ecosystem/frontend-next-shadcn/styles.css";
-import "@/app/globals.css";
-import { Providers } from "@/app/providers";
+import "./globals.css";
+import { Providers } from "./providers";
 import { GuestChatWidget } from "@/features/guest-chat-widget/GuestChatWidget";
 
 export const metadata: Metadata = {
