@@ -2,7 +2,13 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { HelpCircle, Search, Settings as SettingsIcon, Sparkles, User as UserIcon } from "lucide-react";
+import {
+  HelpCircle,
+  Search,
+  Settings as SettingsIcon,
+  Sparkles,
+  User as UserIcon,
+} from "lucide-react";
 import {
   AboutDialog,
   AdminLayout,
@@ -25,6 +31,7 @@ import { SUITE_APPS } from "@/shared/layout/suite-apps";
 import { useSidebarPreferences } from "@/shared/layout/useSidebarPreferences";
 import { NO_PERMISSIONS, useSessionStore } from "@/shared/stores/session.store";
 import { useLogoutMutation } from "@/features/auth";
+import { useAdminShell } from "./useAdminShell";
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { NotificationBell } from "@/features/notifications";
 
@@ -36,7 +43,11 @@ function ShellLogo() {
       <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Sparkles className="size-4" />
       </span>
-      {!sidebarCollapsed ? <span className="truncate font-semibold text-sidebar-foreground">{t("app.name", "Nova WCM")}</span> : null}
+      {!sidebarCollapsed ? (
+        <span className="truncate font-semibold text-sidebar-foreground">
+          {t("app.name", "Nova WCM")}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -106,7 +117,13 @@ function ShellSidebar({
 
 function ShellLocaleSwitcher() {
   const { locale, setLocale, availableLocales } = useLocale();
-  return <LocaleSwitcher locale={locale} availableLocales={availableLocales} onLocaleChange={(code) => setLocale(code as Locale)} />;
+  return (
+    <LocaleSwitcher
+      locale={locale}
+      availableLocales={availableLocales}
+      onLocaleChange={(code) => setLocale(code as Locale)}
+    />
+  );
 }
 
 function ShellHelpButton({ onOpen }: { onOpen: () => void }) {
@@ -125,29 +142,33 @@ function ShellHelpButton({ onOpen }: { onOpen: () => void }) {
 
 /** Composes the shell from the shared package's admin primitives — see nova-console's AdminShell.tsx for the reference pattern this mirrors. */
 export function AdminShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const { t } = useAppTranslation();
-  const user = useSessionStore((state) => state.user);
-  const ownedPermissions = user?.permissions ?? NO_PERMISSIONS;
-  const logoutMutation = useLogoutMutation();
-  const commandPalette = useCommandPalette();
-  const sidebarPreferences = useSidebarPreferences();
-  const navigation = useVisibleNavigation();
-  const [aboutOpen, setAboutOpen] = useState(false);
-
-  const userName = user?.name ?? "";
-  const userRole = user?.roles[0] ? user.roles[0][0]?.toUpperCase() + user.roles[0].slice(1) : undefined;
+  const {
+    pathname,
+    t,
+    userName,
+    userRole,
+    userEmail,
+    ownedPermissions,
+    isLoggingOut,
+    commandPalette,
+    sidebarPreferences,
+    navigation,
+    aboutOpen,
+    setAboutOpen,
+    logout,
+    openProfile,
+    navigateTo,
+  } = useAdminShell();
 
   const sidebar = (
     <ShellSidebar
       activeHref={pathname}
       permissions={ownedPermissions}
-      onLogout={() => logoutMutation.mutate()}
-      logoutLoading={logoutMutation.isPending}
+      onLogout={logout}
+      logoutLoading={isLoggingOut}
       userName={userName}
       userRole={userRole}
-      userEmail={user?.email}
+      userEmail={userEmail}
       openGroupIds={sidebarPreferences.openGroupIds}
       onGroupOpenChange={sidebarPreferences.setGroupOpen}
     />
@@ -159,9 +180,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <ApplicationSwitcher
           applications={SUITE_APPS}
           currentId="wcm"
-          onSelect={application => {
-            if (application.id !== "wcm")
-              window.open(application.href, "_blank", "noopener");
+          onSelect={(application) => {
+            if (application.id !== "wcm") window.open(application.href, "_blank", "noopener");
           }}
           label="NovaCore applications"
         />
@@ -172,18 +192,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
       userMenu={
         <UserProfile
           variant="compact"
-          user={{ name: userName, role: userRole, email: user?.email }}
+          user={{ name: userName, role: userRole, email: userEmail }}
           items={[
             {
               key: "profile",
               label: t("nav.profile", "Profile"),
               icon: <UserIcon className="size-4" />,
-              onSelect: () => router.push("/profile"),
+              onSelect: openProfile,
             },
           ]}
-          onLogout={() => logoutMutation.mutate()}
+          onLogout={logout}
           logoutLabel={t("auth.logout", "Log out")}
-          loading={logoutMutation.isPending}
+          loading={isLoggingOut}
         />
       }
     >
@@ -194,19 +214,26 @@ export function AdminShell({ children }: { children: ReactNode }) {
       >
         <Search className="h-4 w-4 shrink-0" />
         <span className="flex-1 text-left">{t("nav.search", "Search…")}</span>
-        <kbd className="shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium">⌘K</kbd>
+        <kbd className="shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium">
+          ⌘K
+        </kbd>
       </button>
     </AdminHeader>
   );
 
   return (
-    <AdminLayout sidebar={sidebar} topbar={header} collapsed={sidebarPreferences.collapsed} onCollapsedChange={sidebarPreferences.setCollapsed}>
+    <AdminLayout
+      sidebar={sidebar}
+      topbar={header}
+      collapsed={sidebarPreferences.collapsed}
+      onCollapsedChange={sidebarPreferences.setCollapsed}
+    >
       <CommandPalette
         open={commandPalette.open}
         onOpenChange={commandPalette.setOpen}
         navigationGroups={navigation}
         permissions={ownedPermissions}
-        onNavigate={(item) => item.href && router.push(item.href)}
+        onNavigate={(item) => navigateTo(item.href)}
       />
       <AboutDialog
         open={aboutOpen}
